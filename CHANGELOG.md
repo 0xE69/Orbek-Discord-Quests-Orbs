@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.31 (plugin 0.4.8)
+- Discord now fills the picture fields of many quests with the word "PLACEHOLDER": the plugin skips it and takes the quest's next real picture, and Orbek treats such an address as no picture – the activity on your Discord profile shows Orbek's logo instead of a grey question mark, and the remembered game list drops those dead addresses.
+
 ## 0.4.30
 - Settings are sections that open and close, each with its own icon and colour; the ones you open stay open.
 

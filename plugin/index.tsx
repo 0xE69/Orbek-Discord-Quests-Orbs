@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.7";
+const PLUGIN_VERSION = "0.4.8";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -39,8 +39,10 @@ interface Quest {
 
 const CDN = "https://cdn.discordapp.com/";
 
-function asset(questId: string, a: any): string {
-    if (typeof a !== "string" || !a) return "";
+// a picture's address; "PLACEHOLDER" (which Discord puts in some fields) and other non-files are skipped
+function asset(questId: string, ...cands: any[]): string {
+    const a = cands.find(x => typeof x === "string" && x && x.toUpperCase() !== "PLACEHOLDER" && !/\.(mp4|webm|mov)(\?|$)/i.test(x));
+    if (!a) return "";
     if (/^https?:/.test(a)) return a;
     if (a.startsWith("quests/")) return CDN + a;
     return `${CDN}quests/${questId}/${a}`;
@@ -90,8 +92,8 @@ function normalize(raw: any): Quest | null {
             orbs: Number(r.orbQuantity ?? 0),
             img: asset(q.id, r.asset)
         })),
-        hero: asset(q.id, c.assets?.hero ?? c.assets?.questBarHero ?? c.assets?.gameTile),
-        icon: asset(q.id, c.assets?.gameTile ?? c.assets?.gameTileDark ?? c.assets?.logotype)
+        hero: asset(q.id, c.assets?.hero, c.assets?.questBarHero, c.assets?.gameTile, c.assets?.gameTileDark, c.assets?.gameTileLight),
+        icon: asset(q.id, c.assets?.gameTile, c.assets?.gameTileDark, c.assets?.gameTileLight, c.assets?.logotype, c.assets?.logotypeDark, c.assets?.logotypeLight)
             || (c.application?.icon && c.application?.id ? `${CDN}app-icons/${c.application.id}/${c.application.icon}.png?size=64` : ""),
         startsAt: time(c.startsAt),
         expiresAt: time(c.expiresAt),

@@ -106,7 +106,7 @@ func (e *Engine) presence(now time.Time) (cfg rpcCfg, id string, act *rpcActivit
 			p := min(run.Progress, q.Target)
 			act.State = fmt.Sprintf(tr("rpc.prog"), mins(p), mins(q.Target), int(p*100/q.Target))
 		}
-		if ic := q.Icon; strings.HasPrefix(ic, "https://") && len(ic) <= 256 {
+		if ic := realAsset(q.Icon); ic != "" && len(ic) <= 256 { // without a real picture: Orbek's logo, not Discord's "?"
 			act.Assets.LargeImage = ic
 		}
 		act.Assets.LargeText = firstNonEmpty(q.Game, q.Name)

@@ -123,7 +123,7 @@ func (e *Engine) loadGames() {
 	e.games, e.gameIcons = map[string]int64{}, map[string]string{}
 	for _, g := range list {
 		e.games[g.Name] = g.Last
-		if g.Icon != "" {
+		if realAsset(g.Icon) != "" {
 			e.gameIcons[g.Name] = g.Icon
 		}
 	}

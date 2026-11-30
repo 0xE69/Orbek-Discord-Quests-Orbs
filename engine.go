@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.30"
+var version = "0.4.31"
 
 const appName = "Orbek"
 
@@ -254,6 +254,9 @@ func (e *Engine) onSync(s Sync) map[string]any {
 		}
 		e.log.OK("L.connected", name)
 	}
+	for i := range s.Quests { // Discord may name a picture "PLACEHOLDER": that is no picture at all
+		s.Quests[i].Icon, s.Quests[i].Hero = realAsset(s.Quests[i].Icon), realAsset(s.Quests[i].Hero)
+	}
 	e.last, e.lastAt = s, time.Now()
 	if e.plugWait != "" && !newer(e.plugWait, s.Plugin) {
 		e.plugWait = "" // Discord runs the installed plugin now
@@ -491,4 +494,13 @@ func (e *Engine) plugWaitLocked() string {
 // or it loads Vencord from somewhere else).
 func (e *Engine) plugStuckLocked() bool {
 	return e.plugWait != "" && time.Since(e.plugWaitAt) >= 3*time.Minute && e.connectedLocked() && newer(e.plugWait, e.last.Plugin)
+}
+
+// realAsset: a picture's address, or "" when it is not a real picture (Discord fills some quests'
+// picture fields with the word "PLACEHOLDER", and the address built from it shows a question mark).
+func realAsset(u string) string {
+	if !strings.HasPrefix(u, "https://") || strings.HasSuffix(strings.ToUpper(u), "/PLACEHOLDER") {
+		return ""
+	}
+	return u
 }
