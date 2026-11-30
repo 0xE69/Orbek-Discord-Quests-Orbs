@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.25
+- Themes and atmosphere and the Performance switches are kept in Orbek's settings, so they survive a restart.
+- Leaves lying at the bottom stay on the bottom when the window changes size.
+
 ## 0.4.24
 - Settings → Themes and atmosphere (the same as in Loorek): 12 colour themes for the whole panel (the classic Orbek, Loorek, Aurora, Sunset, Sakura, Ocean, Forest, Twitch, Kick, Autumn, Winter, Graphite) or Auto by the season.
 - Weather in the window (off until you turn it on): snow, rain, leaves, petals or fireflies. Snow settles on the tiles and drifts at the bottom, leaves heap up, rain makes a puddle – sweep it with the mouse.

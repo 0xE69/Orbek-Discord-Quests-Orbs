@@ -542,7 +542,7 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
     </div>
   </section>
 </main>
-<script>window.ORBEK_VERSION = "0.4.23"; window.ORBEK_DEMO = true;</script>
+<script>window.ORBEK_VERSION = "0.4.24"; window.ORBEK_DEMO = true;</script>
 <script src="sim.js"></script>
 <script>
 const KEY = 'demo';
@@ -1295,7 +1295,7 @@ async function tick() {
     VER = S.version;
     renderUpdate(); renderPlugDialog(); if (!MINI && !askT) askT = setTimeout(() => { askT = 0; maybeAskPlugin(); }, 2500);
     await loadLang(S.lang || 'en');
-    render(); if (!MINI) { renderLog(); renderSettings(); renderSetup(); renderGuide(); }
+    render(); if (!MINI) { renderLog(); renderSettings(); renderSetup(); renderGuide(); if (window.ambSync) window.ambSync(); perfSync(); }
   } catch (e) { $('conn').className = 'conn off'; if (S) renderUpdate(); }
   busy = false;
 }
@@ -1309,14 +1309,29 @@ function applyPerf() {
   for (const k of ['anim', 'glass', 'glow']) document.documentElement.classList.toggle('perf-no' + k, !PERF[k]);
   document.querySelectorAll('[data-perf]').forEach((i) => { i.checked = !!PERF[i.dataset.perf]; });
 }
-document.querySelectorAll('[data-perf]').forEach((i) => { i.onchange = () => { PERF[i.dataset.perf] = i.checked; try { localStorage.setItem('perf', JSON.stringify(PERF)); } catch (e) {} applyPerf(); }; });
+let perfSavedAt = 0, perfSig = '';
+document.querySelectorAll('[data-perf]').forEach((i) => { i.onchange = () => { PERF[i.dataset.perf] = i.checked; const v = JSON.stringify(PERF); perfSig = v; perfSavedAt = Date.now(); try { localStorage.setItem('perf', v); } catch (e) {} op({ op: 'settings', patch: { perf: v } }); applyPerf(); }; });
+function perfSync() { // kept in Orbek's settings too
+  const v = S && S.settings ? S.settings.perf || '' : null; if (!v || v === perfSig || Date.now() - perfSavedAt < 4000) return; perfSig = v;
+  try { Object.assign(PERF, { anim: true, glass: true, glow: true }, JSON.parse(v)); localStorage.setItem('perf', v); } catch (e) {} applyPerf();
+}
 applyPerf();
 (() => {
 if (MINI) return; // the small window stays plain
 // ---------- themes and atmosphere (the same as in Loorek): colours, weather that piles up (rake it with the mouse), the real day and night ----------
 const AMB = { theme: 'orbek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
 try { Object.assign(AMB, JSON.parse(localStorage.getItem('amb') || '{}')); } catch (e) {}
-const saveAmb = () => { try { localStorage.setItem('amb', JSON.stringify(AMB)); } catch (e) {} };
+// kept in Orbek's settings too (with a copy here for the first moment before the program answers)
+let ambSavedAt = 0, ambSig = '';
+const saveAmb = () => { const v = JSON.stringify(AMB); ambSig = v; ambSavedAt = Date.now(); try { localStorage.setItem('amb', v); } catch (e) {} op({ op: 'settings', patch: { ambient: v } }); };
+function ambSync() {
+  const v = S && S.settings ? S.settings.ambient || '' : null; if (v == null || Date.now() - ambSavedAt < 4000) return;
+  if (!v) { if (localStorage.getItem('amb') && !ambSig) saveAmb(); return; }
+  if (v === ambSig) return; ambSig = v;
+  try { for (const k in AMB) delete AMB[k]; Object.assign(AMB, { theme: 'orbek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }, JSON.parse(v)); } catch (e) { return; }
+  try { localStorage.setItem('amb', v); } catch (e) {}
+  applyTheme(); WANT = wantNow(); skyDirty = true; ambUi();
+}
 // acc = accent, g1/vio = the two ends of the gradient, bg/card = surfaces (rgb)
 const THEMES = {
   orbek: { acc: '179,140,255', g1: '88,101,242', vio: '163,91,255', on: '#14063a', bg: [10, 11, 19], card: [19, 21, 37] },
@@ -1405,7 +1420,9 @@ function sizeAll() {
   DPR = Math.min(window.devicePixelRatio || 1, 1.5); const w = innerWidth, h = innerHeight;
   for (const c of [sky, rainc, wx]) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
   sctx.setTransform(DPR, 0, 0, DPR, 0, 0); rctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  if (w !== W) resample(w); W = w; H = h;
+  if (w !== W) resample(w);
+  if (H && h !== H) for (const l of settled) l.y += h - H; // lying leaves stay on the bottom when the window changes height
+  W = w; H = h;
   stars = []; for (let i = 0; i < 130; i++) stars.push({ x: Math.random() * w, y: Math.random() * h * .72, r: Math.random() < .12 ? 1.4 : Math.random() * .8 + .35, p: Math.random() * 6.3, s: .6 + Math.random() * 1.8 });
   skyDirty = true;
 }
@@ -1727,7 +1744,7 @@ setInterval(() => { if ($('p-settings').classList.contains('on')) ambUi(); }, 30
 // the season can change while the window is open (and the auto theme with it)
 setInterval(() => { if (AMB.theme === 'auto' && document.documentElement.dataset.theme !== themeKey()) applyTheme(); }, 600000);
 ambUi();
-window.ambUi = ambUi;
+window.ambUi = ambUi; window.ambSync = ambSync;
 })();
 </script>
 <div class="updscr" id="updScr" hidden>

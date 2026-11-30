@@ -171,6 +171,14 @@ func (s *server) handleOp(r opReq) map[string]any {
 				e.set.ClickSelf = boolean(v)
 			case "fastClose":
 				e.set.FastClose = boolean(v)
+			case "ambient":
+				if x, ok := v.(string); ok && len(x) < 2000 {
+					e.set.Ambient = x
+				}
+			case "perf":
+				if x, ok := v.(string); ok && len(x) < 1000 {
+					e.set.Perf = x
+				}
 			case "expiryWarn":
 				e.set.ExpiryWarn = boolean(v)
 			case "expiryHours":

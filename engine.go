@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.24"
+var version = "0.4.25"
 
 const appName = "Orbek"
 
@@ -56,6 +56,8 @@ type Settings struct {
 	OrbTile     string            `json:"orbTile"`            // Discord's own Orbs pictures, as the plugin found them on Discord's quests page:
 	OrbGlyph    string            `json:"orbGlyph"`           // the big reward tile and the small white sign
 	OrbTiles    map[string]string `json:"orbTiles,omitempty"` // Orbs amount → Discord's tile for it (learnt by the plugin)
+	Ambient     string            `json:"ambient"`            // themes and atmosphere (JSON, the panel's own)
+	Perf        string            `json:"perf"`               // the performance switches (JSON, the panel's own)
 }
 
 // Quest is what the plugin reports (already in a plain shape).
