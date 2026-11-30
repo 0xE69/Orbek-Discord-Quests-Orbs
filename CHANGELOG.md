@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.30
+- Settings are sections that open and close, each with its own icon and colour; the ones you open stay open.
+
 ## 0.4.29
 - Animations stop only while the window is minimised (or in the tray), not whenever another window is active.
 - The quest cards' glint under the pointer is much softer.

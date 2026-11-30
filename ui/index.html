@@ -392,6 +392,25 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
 .q.tilt { transition: transform .25s cubic-bezier(.2,.9,.3,1.2), border-color .2s, box-shadow .25s; } .q.tilt.lit { transition: transform .06s linear, border-color .2s, box-shadow .25s; }
 .q.tilt::after { z-index: 4; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.09), rgba(255,255,255,0) 45%); } /* a whole card: only a soft glint */
 .q.tilt.lit { box-shadow: 0 14px 30px -14px rgba(var(--a2-rgb),.45), 0 0 0 1px rgba(255,255,255,.08); }
+/* settings: sections that open and close */
+.card.sec { padding: 0 !important; overflow: visible; transition: border-color .25s, box-shadow .25s; }
+.card.sec.open { border-color: rgba(var(--sc), .35); box-shadow: 0 10px 30px -18px rgba(var(--sc), .7); }
+.sec-h { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 13px; padding: 14px 18px; cursor: pointer; border-radius: inherit; transition: background .2s; }
+.sec-h:hover { background: rgba(255,255,255,.03); }
+.sec-h:focus-visible { outline: 2px solid rgba(var(--sc), .8); outline-offset: -2px; }
+.sec-ic { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-style: normal; color: rgb(var(--sc)); background: rgba(var(--sc), .14); box-shadow: inset 0 0 0 1px rgba(var(--sc), .22); }
+.sec-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sec-ic img { width: 18px; height: 18px; }
+.sec-t { font: 650 15px var(--display); flex: 1; min-width: 0; }
+.card.sec { margin-bottom: 12px; }
+.sec.open .sec-in { box-shadow: inset 0 1px 0 var(--line); } .sec-in > .row:last-child { border-bottom: 0; }
+.sec-chev { font-style: normal; color: var(--sub); display: grid; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.sec-chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sec.open .sec-chev { transform: rotate(180deg); color: rgb(var(--sc)); }
+.sec-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.2,.8,.2,1); }
+.sec.open .sec-b { grid-template-rows: 1fr; }
+.sec-in { min-height: 0; overflow: hidden; padding: 0 18px; opacity: 0; transition: opacity .2s, padding .32s; }
+.sec.open .sec-in { opacity: 1; padding-bottom: 8px; overflow: visible; } /* menus inside (the language list) must not be cut off */
 </style>
 </head>
 <body>
@@ -1775,6 +1794,35 @@ setInterval(() => { if (AMB.theme === 'auto' && document.documentElement.dataset
 ambUi();
 window.ambUi = ambUi; window.ambSync = ambSync;
 })();
+// ---------- settings in sections that open and close (each with its own icon and colour) ----------
+function settingsSections(root, defs) {
+  if (!root) return;
+  let open; try { open = new Set(JSON.parse(localStorage.getItem('secOpen') || '[]')); } catch (e) { open = new Set(); }
+  const save = () => { try { localStorage.setItem('secOpen', JSON.stringify([...open])); } catch (e) {} };
+  [...root.querySelectorAll(':scope > .card')].forEach((card, i) => {
+    const d = defs[i] || {}, key = d.key || 'sec' + i, old = card.querySelector(':scope > .card-head, :scope > h3');
+    card.classList.add('sec'); card.style.setProperty('--sc', d.c || '120,130,255');
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'sec-h';
+    const ic = document.createElement('i'); ic.className = 'sec-ic';
+    const oldIc = old && old.querySelector('svg, img');
+    if (d.ic) ic.innerHTML = '<svg viewBox="0 0 24 24">' + d.ic + '</svg>'; else if (oldIc) ic.append(oldIc);
+    let title = old && old.querySelector('[data-i]');
+    if (d.t || !title) { title = document.createElement('span'); title.dataset.i = d.t || 'nav.settings'; }
+    title.classList.add('sec-t');
+    const chev = document.createElement('i'); chev.className = 'sec-chev'; chev.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+    h.append(ic, title, chev);
+    if (old) old.remove();
+    const body = document.createElement('div'), inner = document.createElement('div'); body.className = 'sec-b'; inner.className = 'sec-in';
+    inner.append(...card.childNodes); body.append(inner); card.append(h, body);
+    if (open.has(key)) card.classList.add('open');
+    h.onclick = () => { const on = card.classList.toggle('open'); if (on) open.add(key); else open.delete(key); save(); };
+  });
+}
+if (!MINI) settingsSections($('p-settings'), [
+  { key: 'auto', c: '88,101,242' }, { key: 'claim', c: '255,190,60' }, { key: 'expiry', c: '255,120,90' }, { key: 'refresh', c: '70,190,255' },
+  { key: 'rpc', c: '120,130,255' }, { key: 'amb', c: '255,120,200' }, { key: 'perf', c: '110,210,120' }, { key: 'plugin', c: '163,91,255' },
+  { key: 'upd', c: '80,220,200' }, { key: 'app', c: '170,175,200' },
+]);
 </script>
 <div class="updscr" id="updScr" hidden>
   <div class="ubox">
