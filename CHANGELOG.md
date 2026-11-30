@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.26
+- "Check now" sees a new version right after it is released: Orbek asks GitHub which release is the newest instead of relying on the "latest" link, which GitHub keeps pointing at the previous release for a few minutes.
+
 ## 0.4.25
 - Themes and atmosphere and the Performance switches are kept in Orbek's settings, so they survive a restart.
 - Leaves lying at the bottom stay on the bottom when the window changes size.
