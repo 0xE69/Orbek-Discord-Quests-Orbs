@@ -372,5 +372,7 @@
 "perf.anim": "动画",
 "perf.animHint": "平滑过渡、动态进度条和宝珠闪光。",
 "perf.glassHint": "侧边菜单和窗口下的模糊（对显卡最重）。",
-"perf.glowHint": "背景和计数器上的彩色光晕。"
+"perf.glowHint": "背景和计数器上的彩色光晕。",
+"perf.tilt": "图片卡片效果",
+"perf.tiltHint": "奖励图片像 Steam 卡片一样随指针倾斜。"
 }

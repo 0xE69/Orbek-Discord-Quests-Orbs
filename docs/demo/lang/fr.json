@@ -372,5 +372,7 @@
 "perf.anim": "Animations",
 "perf.animHint": "Transitions fluides, barres de progression animées et étincelles des orbes.",
 "perf.glassHint": "Flou sous le menu latéral et les fenêtres – le plus lourd pour la carte graphique.",
-"perf.glowHint": "Halos colorés sur le fond et les compteurs."
+"perf.glowHint": "Halos colorés sur le fond et les compteurs.",
+"perf.tilt": "Effet carte sur les images",
+"perf.tiltHint": "Les images des récompenses s'inclinent vers le pointeur comme les cartes Steam."
 }

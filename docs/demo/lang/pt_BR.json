@@ -372,5 +372,7 @@
 "perf.anim": "Animações",
 "perf.animHint": "Transições suaves, barras de progresso animadas e brilhos dos orbs.",
 "perf.glassHint": "Desfoque sob o menu lateral e as janelas – o mais pesado para a placa de vídeo.",
-"perf.glowHint": "Brilhos coloridos no fundo e nos contadores."
+"perf.glowHint": "Brilhos coloridos no fundo e nos contadores.",
+"perf.tilt": "Efeito de carta nas imagens",
+"perf.tiltHint": "As imagens das recompensas se inclinam para o ponteiro como as cartas da Steam."
 }

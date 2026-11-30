@@ -385,6 +385,13 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .perf-noglow body { background: var(--bg) !important; } .perf-noglow .kpi { background: var(--card) !important; }
 /* not in use: all motion waits */
 html.idle *, html.idle *::before, html.idle *::after { animation-play-state: paused !important; }
+/* Steam-card feel on reward pictures */
+.tilt { position: relative; transition: transform .25s cubic-bezier(.2,.9,.3,1.2), box-shadow .25s; transform-style: preserve-3d; will-change: transform; }
+.tilt.lit { transition: transform .06s linear, box-shadow .25s; box-shadow: 0 14px 30px -10px rgba(var(--a2-rgb),.6), 0 0 0 1px rgba(255,255,255,.12); z-index: 3; }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.35), rgba(255,255,255,0) 55%), linear-gradient(115deg, transparent 30%, rgba(255,255,255,.12) 48%, transparent 66%); mix-blend-mode: screen; }
+.tilt.lit::after { opacity: 1; }
+.q.tilt { transition: transform .25s cubic-bezier(.2,.9,.3,1.2), border-color .2s, box-shadow .25s; } .q.tilt.lit { transition: transform .06s linear, border-color .2s, box-shadow .25s; }
+.q.tilt::after { z-index: 4; }
 </style>
 </head>
 <body>
@@ -522,6 +529,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <label class="row"><span><span data-i="perf.anim"></span><small data-i="perf.animHint"></small></span><input type="checkbox" class="sw" data-perf="anim"></label>
       <label class="row"><span><span data-i="perf.glass"></span><small data-i="perf.glassHint"></small></span><input type="checkbox" class="sw" data-perf="glass"></label>
       <label class="row"><span><span data-i="perf.glow"></span><small data-i="perf.glowHint"></small></span><input type="checkbox" class="sw" data-perf="glow"></label>
+      <label class="row"><span><span data-i="perf.tilt"></span><small data-i="perf.tiltHint"></small></span><input type="checkbox" class="sw" data-perf="tilt"></label>
     </div>
     <div class="card">
       <h3><i data-ic="plug"></i><span data-i="plug.title"></span></h3>
@@ -544,7 +552,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     </div>
   </section>
 </main>
-<script>window.ORBEK_VERSION = "0.4.27"; window.ORBEK_DEMO = true;</script>
+<script>window.ORBEK_VERSION = "0.4.28"; window.ORBEK_DEMO = true;</script>
 <script src="sim.js"></script>
 <script>
 const KEY = 'demo';
@@ -700,7 +708,8 @@ function orbDot(big) {
   const w = el('span', 'orbg' + (big ? ' big' : '')), i = el('img'); i.src = S.orbGlyph; i.alt = ''; i.onerror = () => w.replaceWith(el('span', 'orbdot' + (big ? ' big' : ''))); w.append(i); return w;
 }
 function rewardImg(r) {
-  const im = el('div', 'im'), src = r.img || (r.type === 4 ? orbImg(r.orbs) : '');
+  const im = el('div', 'im'); tilt(im, 30, 1.16);
+  const src = r.img || (r.type === 4 ? orbImg(r.orbs) : '');
   const fallback = () => { im.textContent = ''; if (r.type === 4) im.append(orbDot(true)); else im.append(icon(r.type === 3 ? 'spark' : r.type === 2 ? 'game' : 'gift', 'rwi t' + r.type)); };
   if (src) {
     const media = /\.(mp4|webm)(\?|$)/i.test(src) ? Object.assign(el('video'), { autoplay: true, muted: true, loop: true, playsInline: true }) : el('img');
@@ -755,6 +764,7 @@ function manualNote(q) {
 function card(q, i) {
   const [stc, stl] = status(q), r = runOf(q);
   const c = el('div', 'q' + (r ? ' live' : '') + (q.claimedAt || (q.expiresAt && q.expiresAt <= now()) ? ' dim' : ''));
+  tilt(c, 7, 1.02); // the whole card leans after the pointer, like a Steam card
   c.style.animationDelay = Math.min(i, 12) * 25 + 'ms';
   const hero = el('div', 'hero');
   if (q.hero && !/\.(mp4|webm)/i.test(q.hero)) hero.style.backgroundImage = `url("${q.hero}")`;
@@ -1304,8 +1314,19 @@ async function tick() {
 tick(); setInterval(tick, 1000);
 setInterval(() => { if (S && !MINI) checkAlert(); }, 1500);
 setInterval(() => { if (S && (S.runs || []).length) updateLive(); }, 250);
+// Steam-card feel: a reward picture tilts toward the pointer and a shine follows it
+function tilt(n, deg, sc = 1.06) {
+  n.classList.add('tilt');
+  n.addEventListener('pointermove', (e) => {
+    if (typeof PERF !== 'undefined' && !PERF.tilt) return;
+    const r = n.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    n.style.transform = `perspective(${r.width * 4}px) rotateY(${(x - .5) * deg}deg) rotateX(${(.5 - y) * deg}deg) scale(${sc})`;
+    n.style.setProperty('--mx', x * 100 + '%'); n.style.setProperty('--my', y * 100 + '%'); n.classList.add('lit');
+  });
+  n.addEventListener('pointerleave', () => { n.style.transform = ''; n.classList.remove('lit'); });
+}
 // ---------- performance: what may cost the PC something can be switched off (kept in this panel) ----------
-const PERF = { anim: true, glass: true, glow: true };
+const PERF = { anim: true, glass: true, glow: true, tilt: true };
 try { Object.assign(PERF, JSON.parse(localStorage.getItem('perf') || '{}')); } catch (e) {}
 function applyPerf() {
   for (const k of ['anim', 'glass', 'glow']) document.documentElement.classList.toggle('perf-no' + k, !PERF[k]);
@@ -1315,7 +1336,7 @@ let perfSavedAt = 0, perfSig = '';
 document.querySelectorAll('[data-perf]').forEach((i) => { i.onchange = () => { PERF[i.dataset.perf] = i.checked; const v = JSON.stringify(PERF); perfSig = v; perfSavedAt = Date.now(); try { localStorage.setItem('perf', v); } catch (e) {} op({ op: 'settings', patch: { perf: v } }); applyPerf(); }; });
 function perfSync() { // kept in Orbek's settings too
   const v = S && S.settings ? S.settings.perf || '' : null; if (!v || v === perfSig || Date.now() - perfSavedAt < 4000) return; perfSig = v;
-  try { Object.assign(PERF, { anim: true, glass: true, glow: true }, JSON.parse(v)); localStorage.setItem('perf', v); } catch (e) {} applyPerf();
+  try { Object.assign(PERF, { anim: true, glass: true, glow: true, tilt: true }, JSON.parse(v)); localStorage.setItem('perf', v); } catch (e) {} applyPerf();
 }
 applyPerf();
 // ---------- a window that is not in use: every animation stops (CSS and the weather) until it is used again ----------

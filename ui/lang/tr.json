@@ -372,5 +372,7 @@
 "perf.anim": "Animasyonlar",
 "perf.animHint": "Yumuşak geçişler, hareketli ilerleme çubukları ve orb kıvılcımları.",
 "perf.glassHint": "Yan menü ve pencerelerin altındaki bulanıklık – ekran kartını en çok yoran.",
-"perf.glowHint": "Arka planda ve sayaçlarda renkli parıltılar."
+"perf.glowHint": "Arka planda ve sayaçlarda renkli parıltılar.",
+"perf.tilt": "Resimlerde kart efekti",
+"perf.tiltHint": "Ödül resimleri Steam kartları gibi imlece doğru eğilir."
 }

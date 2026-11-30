@@ -372,5 +372,7 @@
 "perf.anim": "Animazioni",
 "perf.animHint": "Transizioni fluide, barre di avanzamento animate e scintille degli orb.",
 "perf.glassHint": "Sfocatura sotto il menu laterale e le finestre: la più pesante per la scheda video.",
-"perf.glowHint": "Bagliori colorati sullo sfondo e sui contatori."
+"perf.glowHint": "Bagliori colorati sullo sfondo e sui contatori.",
+"perf.tilt": "Effetto carta sulle immagini",
+"perf.tiltHint": "Le immagini delle ricompense si inclinano verso il puntatore come le carte di Steam."
 }

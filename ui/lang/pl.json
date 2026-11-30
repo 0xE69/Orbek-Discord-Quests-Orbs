@@ -372,5 +372,7 @@
 "perf.anim": "Animacje",
 "perf.animHint": "Płynne przejścia, ruchome paski postępu i iskry orbów.",
 "perf.glassHint": "Rozmycie pod menu bocznym i okienkami – najcięższe dla karty graficznej.",
-"perf.glowHint": "Kolorowe poświaty na tle i licznikach."
+"perf.glowHint": "Kolorowe poświaty na tle i licznikach.",
+"perf.tilt": "Efekt kart na obrazkach",
+"perf.tiltHint": "Obrazki nagród przechylają się za kursorem jak karty ze Steama."
 }

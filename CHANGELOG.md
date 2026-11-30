@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.28
+- Steam-card feel: quest cards lean after the pointer with a shine following it, and reward pictures tilt on their own. Settings → Performance → "Card effect on pictures" switches it off.
+
 ## 0.4.27
 - When the panel window is not in use (another window or a game is active, or it is minimised), every animation stops – the weather, the sky and all moving bits – and carries on when you come back. In the tray there is no window at all, so nothing is drawn.
 
