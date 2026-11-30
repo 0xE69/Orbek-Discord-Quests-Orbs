@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.28"
+var version = "0.4.29"
 
 const appName = "Orbek"
 

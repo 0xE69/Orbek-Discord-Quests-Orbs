@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.29
+- Animations stop only while the window is minimised (or in the tray), not whenever another window is active.
+- The quest cards' glint under the pointer is much softer.
+
 ## 0.4.28
 - Steam-card feel: quest cards lean after the pointer with a shine following it, and reward pictures tilt on their own. Settings → Performance → "Card effect on pictures" switches it off.
 

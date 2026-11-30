@@ -391,7 +391,8 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
 .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.35), rgba(255,255,255,0) 55%), linear-gradient(115deg, transparent 30%, rgba(255,255,255,.12) 48%, transparent 66%); mix-blend-mode: screen; }
 .tilt.lit::after { opacity: 1; }
 .q.tilt { transition: transform .25s cubic-bezier(.2,.9,.3,1.2), border-color .2s, box-shadow .25s; } .q.tilt.lit { transition: transform .06s linear, border-color .2s, box-shadow .25s; }
-.q.tilt::after { z-index: 4; }
+.q.tilt::after { z-index: 4; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.09), rgba(255,255,255,0) 45%); } /* a whole card: only a soft glint */
+.q.tilt.lit { box-shadow: 0 14px 30px -14px rgba(var(--a2-rgb),.45), 0 0 0 1px rgba(255,255,255,.08); }
 </style>
 </head>
 <body>
@@ -552,7 +553,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     </div>
   </section>
 </main>
-<script>window.ORBEK_VERSION = "0.4.28"; window.ORBEK_DEMO = true;</script>
+<script>window.ORBEK_VERSION = "0.4.29"; window.ORBEK_DEMO = true;</script>
 <script src="sim.js"></script>
 <script>
 const KEY = 'demo';
@@ -1339,13 +1340,13 @@ function perfSync() { // kept in Orbek's settings too
   try { Object.assign(PERF, { anim: true, glass: true, glow: true, tilt: true }, JSON.parse(v)); localStorage.setItem('perf', v); } catch (e) {} applyPerf();
 }
 applyPerf();
-// ---------- a window that is not in use: every animation stops (CSS and the weather) until it is used again ----------
+// ---------- a minimised window: every animation stops (CSS and the weather) until it is shown again ----------
 let IDLE = false;
 function setIdle() {
-  const v = document.hidden || (!document.hasFocus() && !window.LOOREK_VERSION && !window.ORBEK_DEMO); // the website's demo sits in a frame without focus
+  const v = document.hidden; // minimised (or covered by the tray): nothing is drawn; a window merely not in focus keeps moving
   if (v === IDLE) return; IDLE = v; document.documentElement.classList.toggle('idle', v);
 }
-addEventListener('blur', setIdle); addEventListener('focus', setIdle); document.addEventListener('visibilitychange', setIdle);
+document.addEventListener('visibilitychange', setIdle);
 setInterval(setIdle, 2000); setIdle();
 (() => {
 if (MINI) return; // the small window stays plain
@@ -1734,7 +1735,7 @@ addEventListener('resize', () => { sizeAll(); scanLedges(); });
 sizeAll(); loadPiles(); scanLedges();
 function ambLoop(now) {
   requestAnimationFrame(ambLoop);
-  if (document.hidden || IDLE) return; // a window in the background (or minimised) costs nothing
+  if (IDLE) return; // a minimised window costs nothing
   const fxOn = AMB.fx, skyOn = AMB.sky;
   sky.style.display = skyOn ? '' : 'none'; wx.style.display = rainc.style.display = fxOn ? '' : 'none';
   if (skyOn && (skyDirty || now - skyAt > (warp ? 50 : 125))) { drawSky(now); if (warp && performance.now() - warp.t0 > 24000) { warp = null; ambUi(); } }
