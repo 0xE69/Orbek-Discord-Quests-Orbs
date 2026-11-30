@@ -374,5 +374,6 @@
 "perf.glassHint": "Rozmycie pod menu bocznym i okienkami – najcięższe dla karty graficznej.",
 "perf.glowHint": "Kolorowe poświaty na tle i licznikach.",
 "perf.tilt": "Efekt kart na obrazkach",
-"perf.tiltHint": "Obrazki nagród przechylają się za kursorem jak karty ze Steama."
+"perf.tiltHint": "Obrazki nagród przechylają się za kursorem jak karty ze Steama.",
+"f.gamesAllHint": "Orbek robi zadania ze wszystkich gier. Kliknij gry poniżej, żeby robił tylko wybrane."
 }

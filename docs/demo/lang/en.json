@@ -374,5 +374,6 @@
 "perf.glassHint": "Blur under the side menu and windows – the heaviest on the graphics card.",
 "perf.glowHint": "Coloured glows on the background and the counters.",
 "perf.tilt": "Card effect on pictures",
-"perf.tiltHint": "Reward pictures tilt after the pointer like Steam cards."
+"perf.tiltHint": "Reward pictures tilt after the pointer like Steam cards.",
+"f.gamesAllHint": "Orbek does quests of every game. Click games below to do only those."
 }

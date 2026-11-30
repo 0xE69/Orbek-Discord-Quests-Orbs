@@ -374,5 +374,6 @@
 "perf.glassHint": "侧边菜单和窗口下的模糊（对显卡最重）。",
 "perf.glowHint": "背景和计数器上的彩色光晕。",
 "perf.tilt": "图片卡片效果",
-"perf.tiltHint": "奖励图片像 Steam 卡片一样随指针倾斜。"
+"perf.tiltHint": "奖励图片像 Steam 卡片一样随指针倾斜。",
+"f.gamesAllHint": "Orbek 会做所有游戏的任务。点击下方的游戏，就只做这些。"
 }

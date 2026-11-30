@@ -374,5 +374,6 @@
 "perf.glassHint": "Unschärfe unter dem Seitenmenü und Fenstern – am schwersten für die Grafikkarte.",
 "perf.glowHint": "Farbige Leuchteffekte auf dem Hintergrund und den Zählern.",
 "perf.tilt": "Karteneffekt auf Bildern",
-"perf.tiltHint": "Belohnungsbilder neigen sich wie Steam-Karten zum Zeiger."
+"perf.tiltHint": "Belohnungsbilder neigen sich wie Steam-Karten zum Zeiger.",
+"f.gamesAllHint": "Orbek erledigt Quests aller Spiele. Klicke unten Spiele an, um nur diese zu machen."
 }

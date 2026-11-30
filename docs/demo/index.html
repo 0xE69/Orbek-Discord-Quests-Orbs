@@ -572,7 +572,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     </div>
   </section>
 </main>
-<script>window.ORBEK_VERSION = "0.4.31"; window.ORBEK_DEMO = true;</script>
+<script>window.ORBEK_VERSION = "0.4.32"; window.ORBEK_DEMO = true;</script>
 <script src="sim.js"></script>
 <script>
 const KEY = 'demo';
@@ -1093,13 +1093,17 @@ function renderFilters(force) {
   for (const [v, ic] of TASKS) tk.append(chip(t('f.t.' + v), ic, (st.autoTasks || []).includes(v), () => setPatch({ autoTasks: toggleIn(st.autoTasks, v) })));
   const all = (st.autoGames || 'all') === 'all';
   const g = $('fGames'); g.textContent = '';
-  g.append(chip(t('f.allGames'), 'quests', all, () => setPatch({ autoGames: all ? 'only' : 'all' })));
-  $('fGamesHint').textContent = all ? t('f.gamesHint') : t('f.pickGames');
-  $('gameBox').hidden = all;
+  g.append(chip(t('f.allGames'), 'quests', all, () => { if (!all) setPatch({ autoGames: 'all', gameList: [] }); }));
+  $('fGamesHint').textContent = all ? t('f.gamesAllHint') : t('f.pickGames');
+  $('gameBox').hidden = false; // the list is always there: clicking a game means "only the ones I pick"
   const box = $('fGameList'); box.textContent = '';
-  const list = [...new Set([...(st.gameList || []), ...games])].filter((n) => !q || n.toLowerCase().includes(q));
+  const picked = all ? [] : st.gameList || [];
+  const list = [...new Set([...picked, ...games])].sort((x, y) => (picked.includes(y) - picked.includes(x)) || x.localeCompare(y)).filter((n) => !q || n.toLowerCase().includes(q));
   if (!list.length) box.append(el('small', 'muted', games.length ? '–' : t('f.noGames')));
-  for (const n of list) box.append(chip(n, gameIcon(n), (st.gameList || []).includes(n), () => setPatch({ gameList: toggleIn(st.gameList, n) })));
+  for (const n of list) box.append(chip(n, gameIcon(n), picked.includes(n), () => {
+    const next = toggleIn(picked, n);
+    setPatch(next.length ? { autoGames: 'only', gameList: next } : { autoGames: 'all', gameList: [] });
+  }));
   // reminders before a reward is lost
   const fe = $('fExp'); fe.textContent = ''; fe.classList.toggle('off', !st.expiryWarn);
   for (const h of [6, 12, 24, 48]) { const b = el('button', 'pk' + ((st.expiryHours || 24) === h ? ' on' : ''), h + ' h'); b.type = 'button'; b.onclick = () => setPatch({ expiryHours: h }); fe.append(b); }

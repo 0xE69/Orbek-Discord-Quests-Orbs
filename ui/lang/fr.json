@@ -374,5 +374,6 @@
 "perf.glassHint": "Flou sous le menu latéral et les fenêtres – le plus lourd pour la carte graphique.",
 "perf.glowHint": "Halos colorés sur le fond et les compteurs.",
 "perf.tilt": "Effet carte sur les images",
-"perf.tiltHint": "Les images des récompenses s'inclinent vers le pointeur comme les cartes Steam."
+"perf.tiltHint": "Les images des récompenses s'inclinent vers le pointeur comme les cartes Steam.",
+"f.gamesAllHint": "Orbek fait les quêtes de tous les jeux. Cliquez sur des jeux ci-dessous pour ne faire que ceux-là."
 }
