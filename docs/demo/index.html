@@ -383,6 +383,8 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .perf-noanim *, .perf-noanim *::before, .perf-noanim *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 .perf-noglass * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .perf-noglow body { background: var(--bg) !important; } .perf-noglow .kpi { background: var(--card) !important; }
+/* not in use: all motion waits */
+html.idle *, html.idle *::before, html.idle *::after { animation-play-state: paused !important; }
 </style>
 </head>
 <body>
@@ -542,7 +544,7 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
     </div>
   </section>
 </main>
-<script>window.ORBEK_VERSION = "0.4.26"; window.ORBEK_DEMO = true;</script>
+<script>window.ORBEK_VERSION = "0.4.27"; window.ORBEK_DEMO = true;</script>
 <script src="sim.js"></script>
 <script>
 const KEY = 'demo';
@@ -1316,6 +1318,14 @@ function perfSync() { // kept in Orbek's settings too
   try { Object.assign(PERF, { anim: true, glass: true, glow: true }, JSON.parse(v)); localStorage.setItem('perf', v); } catch (e) {} applyPerf();
 }
 applyPerf();
+// ---------- a window that is not in use: every animation stops (CSS and the weather) until it is used again ----------
+let IDLE = false;
+function setIdle() {
+  const v = document.hidden || (!document.hasFocus() && !window.LOOREK_VERSION && !window.ORBEK_DEMO); // the website's demo sits in a frame without focus
+  if (v === IDLE) return; IDLE = v; document.documentElement.classList.toggle('idle', v);
+}
+addEventListener('blur', setIdle); addEventListener('focus', setIdle); document.addEventListener('visibilitychange', setIdle);
+setInterval(setIdle, 2000); setIdle();
 (() => {
 if (MINI) return; // the small window stays plain
 // ---------- themes and atmosphere (the same as in Loorek): colours, weather that piles up (rake it with the mouse), the real day and night ----------
@@ -1703,7 +1713,7 @@ addEventListener('resize', () => { sizeAll(); scanLedges(); });
 sizeAll(); loadPiles(); scanLedges();
 function ambLoop(now) {
   requestAnimationFrame(ambLoop);
-  if (document.hidden) return;
+  if (document.hidden || IDLE) return; // a window in the background (or minimised) costs nothing
   const fxOn = AMB.fx, skyOn = AMB.sky;
   sky.style.display = skyOn ? '' : 'none'; wx.style.display = rainc.style.display = fxOn ? '' : 'none';
   if (skyOn && (skyDirty || now - skyAt > (warp ? 50 : 125))) { drawSky(now); if (warp && performance.now() - warp.t0 > 24000) { warp = null; ambUi(); } }

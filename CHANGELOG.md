@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.27
+- When the panel window is not in use (another window or a game is active, or it is minimised), every animation stops – the weather, the sky and all moving bits – and carries on when you come back. In the tray there is no window at all, so nothing is drawn.
+
 ## 0.4.26
 - "Check now" sees a new version right after it is released: Orbek asks GitHub which release is the newest instead of relying on the "latest" link, which GitHub keeps pointing at the previous release for a few minutes.
 
