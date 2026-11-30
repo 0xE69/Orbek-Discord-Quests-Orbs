@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.24
+- Settings → Themes and atmosphere (the same as in Loorek): 12 colour themes for the whole panel (the classic Orbek, Loorek, Aurora, Sunset, Sakura, Ocean, Forest, Twitch, Kick, Autumn, Winter, Graphite) or Auto by the season.
+- Weather in the window (off until you turn it on): snow, rain, leaves, petals or fireflies. Snow settles on the tiles and drifts at the bottom, leaves heap up, rain makes a puddle – sweep it with the mouse.
+- Day and night: the background follows the real sun and moon for your time zone, with stars and the moon's real phase at night; "Play a whole day" shows it in 24 seconds. Fairy lights in December, fireworks on New Year's Eve.
+- Settings → Performance: switch off animations, the glass blur or the background glows if the window is heavy for the PC.
+
 ## 0.4.23
 - Settings → Claiming: "Close the reward window at once" (on by default). When on, Discord's reward window disappears straight after each claim, and once everything is claimed the plugin shows its own summary: what you got with pictures, the Orbs together, and reward codes with a Copy button.
 - When off, Discord's reward window stays as usual and Orbek moves to the next reward once you close it.

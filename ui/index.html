@@ -10,28 +10,28 @@
   --bg: #0a0b13; --side: rgba(16,17,30,.82); --card: #131525; --card2: #191c30; --card3: #20233a;
   --line: rgba(255,255,255,.065); --line2: rgba(255,255,255,.11);
   --text: #eef0fb; --sub: #a3a7c2; --dim: #6c7090;
-  --a1: #5865f2; --a2: #a35bff; --grad: linear-gradient(135deg, #5865f2, #a35bff);
+  --a1-rgb: 88,101,242; --a2-rgb: 163,91,255; --a1: rgb(var(--a1-rgb)); --a2: rgb(var(--a2-rgb)); --grad: linear-gradient(135deg, var(--a1), var(--a2));
   --orb: #b38cff; --cos: #ff6fb5; --game: #4fa3ff; --video: #ffb03a; --ok: #43d17c; --warn: #f0b232; --bad: #f25b5b;
   --ease: cubic-bezier(.2,.8,.2,1); --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; color: var(--text); font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
-body { display: flex; overflow: hidden; background: radial-gradient(900px 500px at 15% -10%, rgba(88,101,242,.16), transparent 60%), radial-gradient(700px 500px at 105% 110%, rgba(163,91,255,.12), transparent 60%), var(--bg); }
+body { display: flex; overflow: hidden; background: radial-gradient(900px 500px at 15% -10%, rgba(var(--a1-rgb),.16), transparent 60%), radial-gradient(700px 500px at 105% 110%, rgba(var(--a2-rgb),.12), transparent 60%), var(--bg); }
 button { font: inherit; color: inherit; }
 svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: #262a44; border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
 
 aside { width: 224px; flex-shrink: 0; background: var(--side); backdrop-filter: blur(18px); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 18px 12px; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 20px; font: 700 20px var(--display); letter-spacing: -.01em; }
-.brand img { width: 36px; height: 36px; filter: drop-shadow(0 4px 14px rgba(163,91,255,.5)); }
+.brand img { width: 36px; height: 36px; filter: drop-shadow(0 4px 14px rgba(var(--a2-rgb),.5)); }
 .brand small { display: block; font: 500 11px var(--display); color: var(--dim); letter-spacing: .02em; }
 nav { display: flex; flex-direction: column; gap: 2px; }
 nav button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 12px; border: 0; border-radius: 9px; background: none; color: var(--sub); cursor: pointer; text-align: left; position: relative; transition: background .15s, color .15s; }
 nav button:hover { background: rgba(255,255,255,.04); color: var(--text); }
-nav button.on { background: linear-gradient(90deg, rgba(88,101,242,.22), rgba(163,91,255,.08)); color: var(--text); }
+nav button.on { background: linear-gradient(90deg, rgba(var(--a1-rgb),.22), rgba(var(--a2-rgb),.08)); color: var(--text); }
 nav button.on::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--grad); }
-nav .cnt { margin-left: auto; font-size: 11px; background: rgba(88,101,242,.3); color: #dfe2ff; padding: 1px 7px; border-radius: 9px; }
+nav .cnt { margin-left: auto; font-size: 11px; background: rgba(var(--a1-rgb),.3); color: #dfe2ff; padding: 1px 7px; border-radius: 9px; }
 nav .dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 8px var(--warn); }
 .side-foot { margin-top: auto; padding: 12px 8px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); display: flex; flex-direction: column; gap: 8px; }
 .conn { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 10px; font-weight: 600; width: fit-content; }
@@ -67,8 +67,8 @@ h2 { font: 650 17px var(--display); margin: 22px 0 10px; }
 .kpi .mper { margin-left: auto; font-size: 11px; color: var(--dim); white-space: nowrap; }
 .kpi.k-use { --m1: #ffcc4d; --m2: #ff8a3d; }
 .kpi.k-ram { --m1: #29d3b4; --m2: #3a8bff; border-color: rgba(41,211,180,.26); background: linear-gradient(160deg, rgba(41,211,180,.12), rgba(41,211,180,.02)); } .kpi.k-ram::after { background: radial-gradient(circle, rgba(41,211,180,.22), transparent 70%); } .kpi.k-ram .kh { color: #8ff0dc; } .kpi.k-ram > b { color: #dcfff7; }
-.kpi { position: relative; overflow: hidden; border-radius: 16px; padding: 14px 16px 13px; border: 1px solid rgba(163,91,255,.22); background: linear-gradient(160deg, rgba(88,101,242,.16), rgba(163,91,255,.05)); }
-.kpi::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(163,91,255,.28), transparent 70%); pointer-events: none; }
+.kpi { position: relative; overflow: hidden; border-radius: 16px; padding: 14px 16px 13px; border: 1px solid rgba(var(--a2-rgb),.22); background: linear-gradient(160deg, rgba(var(--a1-rgb),.16), rgba(var(--a2-rgb),.05)); }
+.kpi::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--a2-rgb),.28), transparent 70%); pointer-events: none; }
 .kpi .kh { overflow-wrap: anywhere; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--sub); text-transform: uppercase; }
 .kpi .kh svg.i { width: 15px; height: 15px; }
 .kpi > b { display: flex; align-items: center; gap: 9px; margin: 6px 0 6px; font: 700 26px var(--display); color: #efe8ff; font-variant-numeric: tabular-nums; }
@@ -84,7 +84,7 @@ h2 { font: 650 17px var(--display); margin: 22px 0 10px; }
 .kpi.k-open { border-color: rgba(88,160,242,.28); background: linear-gradient(160deg, rgba(88,160,242,.14), rgba(88,160,242,.03)); } .kpi.k-open::after { background: radial-gradient(circle, rgba(88,160,242,.25), transparent 70%); } .kpi.k-open .kh { color: #9cc8ff; }
 .kpi.k-use { border-color: rgba(240,178,50,.26); background: linear-gradient(160deg, rgba(240,178,50,.12), rgba(240,178,50,.02)); } .kpi.k-use::after { background: radial-gradient(circle, rgba(240,178,50,.2), transparent 70%); } .kpi.k-use .kh { color: #ffd98a; } .kpi.k-use > b { color: #fff1d1; }
 body.minimode .kpis, body.minimode .claimbar { display: none !important; }
-.stat { background: linear-gradient(160deg, rgba(88,101,242,.14), rgba(163,91,255,.06)); border: 1px solid rgba(163,91,255,.22); border-radius: 14px; padding: 10px 16px; min-width: 140px; }
+.stat { background: linear-gradient(160deg, rgba(var(--a1-rgb),.14), rgba(var(--a2-rgb),.06)); border: 1px solid rgba(var(--a2-rgb),.22); border-radius: 14px; padding: 10px 16px; min-width: 140px; }
 .stat b { display: flex; align-items: center; gap: 7px; font: 700 21px var(--display); color: #e7dcff; }
 .stat span { font-size: 12px; color: var(--sub); }
 .stat.use { background: linear-gradient(160deg, rgba(62,207,142,.1), rgba(62,207,142,.03)); border-color: rgba(62,207,142,.22); min-width: 120px; } .stat.use b { color: #c9f5e2; } .stat.use b small { font: 600 11px var(--sans, inherit); color: var(--sub); } .stat.use b span { font: inherit; color: inherit; }
@@ -97,8 +97,8 @@ img.i.orbpic { object-fit: contain; filter: drop-shadow(0 0 4px rgba(140,110,255
 .kpi > b .orbimg { border-radius: 0 !important; filter: drop-shadow(0 0 8px rgba(140,110,255,.6)); }
 .orbimg { border-radius: 0; }
 .orbg { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; flex-shrink: 0; background: radial-gradient(circle at 35% 30%, #8f7bff, #5865f2 55%, #3b2a9e); box-shadow: 0 0 10px rgba(120,100,255,.5); } .orbg img { width: 62%; height: 62%; } .orbg.big { width: 30px; height: 30px; }
-.orbdot.big { width: 26px; height: 26px; box-shadow: 0 0 16px rgba(163,91,255,.7); }
-.orbdot { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c9b2ff 30%, #7c4dff 70%, #3d1f9e); box-shadow: 0 0 10px rgba(163,91,255,.6); flex-shrink: 0; }
+.orbdot.big { width: 26px; height: 26px; box-shadow: 0 0 16px rgba(var(--a2-rgb),.7); }
+.orbdot { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c9b2ff 30%, #7c4dff 70%, #3d1f9e); box-shadow: 0 0 10px rgba(var(--a2-rgb),.6); flex-shrink: 0; }
 
 /* toolbar */
 .tools { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
@@ -106,12 +106,12 @@ img.i.orbpic { object-fit: contain; filter: drop-shadow(0 0 4px rgba(140,110,255
 .seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 2px; }
 .seg button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; color: var(--sub); padding: 7px 13px; border-radius: 9px; cursor: pointer; transition: all .18s var(--ease); white-space: nowrap; }
 .seg button:hover { color: var(--text); background: rgba(255,255,255,.04); }
-.seg button.on { background: var(--grad); color: #fff; box-shadow: 0 6px 18px -8px rgba(88,101,242,.8); }
+.seg button.on { background: var(--grad); color: #fff; box-shadow: 0 6px 18px -8px rgba(var(--a1-rgb),.8); }
 .seg button .n { font-size: 11.5px; opacity: .7; background: rgba(255,255,255,.12); padding: 0 6px; border-radius: 8px; }
 .seg.icons button { padding: 7px 10px; }
 .spacer { flex: 1; }
 .search { flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; transition: border-color .15s; }
-.search:focus-within { border-color: rgba(88,101,242,.7); }
+.search:focus-within { border-color: rgba(var(--a1-rgb),.7); }
 .search input { flex: 1; background: none; border: 0; outline: none; color: var(--text); padding: 10px 0; font: inherit; }
 .search svg { color: var(--dim); }
 .dd { position: relative; }
@@ -133,7 +133,7 @@ img.i.orbpic { object-fit: contain; filter: drop-shadow(0 0 4px rgba(140,110,255
 .chip .box { width: 18px; height: 18px; border-radius: 6px; border: 1.6px solid rgba(255,255,255,.28); display: inline-grid; place-items: center; flex-shrink: 0; transition: all .18s var(--ease); }
 .chip.rd .box { border-radius: 50%; }
 .chip .box svg.i { width: 12px; height: 12px; stroke-width: 3.2; color: #fff; }
-.chip.on { color: #fff; border-color: rgba(150,130,255,.55); background: linear-gradient(135deg, rgba(88,101,242,.22), rgba(163,91,255,.16)); box-shadow: 0 6px 18px -10px rgba(120,100,255,.8); }
+.chip.on { color: #fff; border-color: rgba(150,130,255,.55); background: linear-gradient(135deg, rgba(var(--a1-rgb),.22), rgba(var(--a2-rgb),.16)); box-shadow: 0 6px 18px -10px rgba(120,100,255,.8); }
 .chip.on .box { background: var(--grad); border-color: transparent; box-shadow: 0 0 10px rgba(130,110,255,.6); }
 .chip svg.i { width: 16px; height: 16px; }
 .chip svg.k-orbs { color: #b9a6ff; } .chip svg.k-cosmetic { color: #ff8fd0; } .chip svg.k-ingame { color: #7cc4ff; } .chip svg.k-code { color: #f0b232; } .chip svg.k-other { color: #9aa0b8; }
@@ -169,9 +169,9 @@ small.okc { color: #7fe0b2 !important; }
 .flag { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.12); flex-shrink: 0; }
 .ddmenu button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; color: var(--sub); padding: 9px 10px; border-radius: 8px; cursor: pointer; text-align: left; }
 .ddmenu button:hover { background: rgba(255,255,255,.05); color: var(--text); }
-.ddmenu button.on { color: var(--text); background: rgba(88,101,242,.18); }
+.ddmenu button.on { color: var(--text); background: rgba(var(--a1-rgb),.18); }
 .ddmenu button.on::after { content: "✓"; margin-left: auto; color: #b9c0ff; }
-.tog.on { color: var(--text); background: rgba(163,91,255,.16); border-color: rgba(163,91,255,.5); }
+.tog.on { color: var(--text); background: rgba(var(--a2-rgb),.16); border-color: rgba(var(--a2-rgb),.5); }
 .ibtn { padding: 9px 10px; }
 .btn { background-origin: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 9px 16px; cursor: pointer; font: 600 13.5px var(--display); letter-spacing: .01em; color: var(--text);
   background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 6px 16px -10px rgba(0,0,0,.8);
@@ -181,7 +181,7 @@ small.okc { color: #7fe0b2 !important; }
 .btn:focus { outline: none; }
 .btn:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(10,10,20,.9), 0 0 0 4px rgba(169,139,255,.75) !important; }
 .btn svg.i { width: 17px; height: 17px; }
-.btn.pri { color: #fff; border-color: transparent; background: linear-gradient(135deg, #5865f2 0%, #7b5cff 55%, #a35bff 100%) border-box;
+.btn.pri { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--a1) 0%, var(--a2) 100%) border-box;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 26px -10px rgba(110,90,255,.95); }
 .btn.pri:hover { filter: brightness(1.08) saturate(1.1); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 32px -10px rgba(130,100,255,1); }
 .btn.ok { color: #d2f9e5; border-color: rgba(62,207,142,.45); background: linear-gradient(135deg, rgba(62,207,142,.28), rgba(24,160,201,.18)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 20px -12px rgba(62,207,142,.9); }
@@ -190,7 +190,7 @@ small.okc { color: #7fe0b2 !important; }
 .btn.lg { padding: 12px 22px; font-size: 15px; border-radius: 14px; gap: 10px; } .btn.lg svg.i { width: 19px; height: 19px; }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 .btn.done { opacity: 1 !important; color: #d2f9e5; border-color: rgba(62,207,142,.45); background: linear-gradient(135deg, rgba(62,207,142,.22), rgba(24,160,201,.12)); }
-.autobar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(100deg, rgba(88,101,242,.16), rgba(163,91,255,.06)); border: 1px solid rgba(88,101,242,.35); border-radius: 14px; padding: 11px 14px; margin-bottom: 16px; }
+.autobar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(100deg, rgba(var(--a1-rgb),.16), rgba(var(--a2-rgb),.06)); border: 1px solid rgba(var(--a1-rgb),.35); border-radius: 14px; padding: 11px 14px; margin-bottom: 16px; }
 .autobar .grow { flex: 1; min-width: 240px; color: var(--sub); font-size: 13px; display: flex; align-items: center; gap: 9px; }
 .autobar .grow b { color: var(--text); }
 .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--game); box-shadow: 0 0 0 0 rgba(79,163,255,.6); animation: pl 1.6s infinite; flex-shrink: 0; }
@@ -200,7 +200,7 @@ small.okc { color: #7fe0b2 !important; }
 /* cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
 .q { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .22s var(--ease), border-color .2s, box-shadow .2s; animation: fade .3s var(--ease) both; }
-.q:hover { transform: translateY(-3px); border-color: rgba(88,101,242,.45); box-shadow: 0 18px 36px -20px rgba(88,101,242,.7); }
+.q:hover { transform: translateY(-3px); border-color: rgba(var(--a1-rgb),.45); box-shadow: 0 18px 36px -20px rgba(var(--a1-rgb),.7); }
 .q.dim { opacity: .55; }
 body.still .q, body.still .mt { animation: none; }
 .q.live { border-color: rgba(79,163,255,.75); box-shadow: 0 0 0 1px rgba(79,163,255,.25), 0 18px 36px -20px rgba(79,163,255,.8); }
@@ -267,7 +267,7 @@ body.still .q, body.still .mt { animation: none; }
 @keyframes ping { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.18); opacity: 0; } }
 .mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .mt { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px; display: flex; gap: 10px; align-items: center; animation: fade .3s var(--ease) both; min-width: 0; transition: border-color .2s; }
-.mt:hover { border-color: rgba(88,101,242,.45); }
+.mt:hover { border-color: rgba(var(--a1-rgb),.45); }
 .mt.live { border-color: rgba(79,163,255,.75); } .mt.done { border-color: rgba(67,209,124,.45); }
 .mt .im { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; background: #0d0e1a; overflow: hidden; display: grid; place-items: center; }
 .mt .im img { width: 100%; height: 100%; object-fit: cover; }
@@ -313,7 +313,7 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .spin { width: 16px; height: 16px; border: 2px solid rgba(79,163,255,.3); border-top-color: var(--game); border-radius: 50%; animation: rot .8s linear infinite; }
 @keyframes rot { to { transform: rotate(360deg); } }
 .console { font: 12px/1.6 "Cascadia Mono", Consolas, monospace; background: #080912; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; max-height: 260px; overflow-y: auto; color: #b8bdd8; white-space: pre-wrap; }
-.hero2 { display: flex; gap: 18px; align-items: center; background: linear-gradient(120deg, rgba(88,101,242,.18), rgba(163,91,255,.08) 60%, transparent); border: 1px solid rgba(88,101,242,.3); border-radius: 18px; padding: 20px 22px; margin-bottom: 18px; flex-wrap: wrap; }
+.hero2 { display: flex; gap: 18px; align-items: center; background: linear-gradient(120deg, rgba(var(--a1-rgb),.18), rgba(var(--a2-rgb),.08) 60%, transparent); border: 1px solid rgba(var(--a1-rgb),.3); border-radius: 18px; padding: 20px 22px; margin-bottom: 18px; flex-wrap: wrap; }
 .hero2 .okbig { display: none; width: 46px; height: 46px; border-radius: 14px; place-items: center; color: #d2f9e5; background: linear-gradient(135deg, rgba(62,207,142,.35), rgba(24,160,201,.2)); border: 1px solid rgba(62,207,142,.45); flex-shrink: 0; }
 .hero2 .okbig svg.i { width: 24px; height: 24px; }
 #p-setup.fine .okbig { display: grid; }
@@ -333,7 +333,7 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .gi.g5 { --c1: #ff8a5b; --c2: #ff4f8b; } .gi.g6 { --c1: #ffcc4d; --c2: #ff8a3d; } .gi.g7 { --c1: #b05bff; --c2: #ff4fb0; } .gi.g8 { --c1: #29d3b4; --c2: #3a8bff; }
 .gi p { margin: 0; color: var(--sub); line-height: 1.55; font-size: 13.5px; }
 .gi.warn { border-color: rgba(240,178,50,.35); } .gi.warn h3 { color: var(--warn); }
-.updscr { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, rgba(88,101,242,.28), rgba(8,8,16,.92) 60%); backdrop-filter: blur(10px); animation: ufade .3s ease; }
+.updscr { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, rgba(var(--a1-rgb),.28), rgba(8,8,16,.92) 60%); backdrop-filter: blur(10px); animation: ufade .3s ease; }
 @keyframes ufade { from { opacity: 0; } }
 .updscr .ubox { width: min(440px, 90vw); text-align: center; padding: 34px 30px 28px; border-radius: 24px; background: linear-gradient(180deg, rgba(30,30,52,.95), rgba(18,18,32,.95)); border: 1px solid rgba(150,130,255,.3); box-shadow: 0 30px 80px -20px rgba(70,50,200,.7); }
 .updscr .uplanet { width: 92px; height: 92px; animation: ufloat 3s ease-in-out infinite; filter: drop-shadow(0 12px 28px rgba(130,100,255,.6)); }
@@ -343,7 +343,7 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .updscr .uver b { color: #fff; padding: 2px 10px; border-radius: 999px; background: var(--grad); }
 .updscr .uver svg.i { width: 15px; height: 15px; transform: rotate(-90deg); }
 .updscr .ubar { position: relative; height: 10px; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.08); }
-.updscr .ubar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: linear-gradient(90deg, #5865f2, #a35bff, #ff6fb5); background-size: 200% 100%; animation: ushine 1.6s linear infinite; transition: width .4s var(--ease); }
+.updscr .ubar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--a1), var(--a2), #ff6fb5); background-size: 200% 100%; animation: ushine 1.6s linear infinite; transition: width .4s var(--ease); }
 .updscr .ubar.ind i { width: 40% !important; animation: ushine 1.6s linear infinite, uind 1.2s ease-in-out infinite; }
 @keyframes ushine { to { background-position: -200% 0; } }
 @keyframes uind { 0% { left: -40%; } 100% { left: 100%; } }
@@ -364,6 +364,24 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .pusteps .stp { padding: 9px 11px; } .pusteps .stp .ic { width: 26px; height: 26px; }
 .pulog { max-height: 190px; overflow: auto; font-size: 11.5px; margin: 0; white-space: pre-wrap; }
 .plugdlg p.okc { color: #7fe0b2; } .plugdlg p.bad { color: #ffb4b4; }
+
+/* themes and atmosphere: the sky (and rain) behind everything, the rest of the weather over it (clicks go through) */
+#skyc, #rainc { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+#wxc { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 12; pointer-events: none; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; padding: 4px 0 12px; }
+.thm { appearance: none; font: inherit; color: var(--sub); display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--card2); cursor: pointer; text-align: left; transition: border-color .2s, color .2s, transform .15s, background .2s; }
+.thm:hover { color: var(--text); transform: translateY(-1px); background: var(--card3); }
+.thm.on { color: var(--text); font-weight: 600; border-color: rgba(var(--a2-rgb), .75); box-shadow: inset 0 0 0 1px rgba(var(--a2-rgb), .35), 0 8px 20px -12px rgba(var(--a2-rgb), .8); }
+.thm i { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+.wsel { flex-wrap: wrap; }
+.alpha { display: flex; align-items: center; gap: 10px; } .alpha input[type=range] { width: 180px; accent-color: var(--a2); }
+.alpha b { min-width: 42px; text-align: right; font: 650 13px var(--display); font-variant-numeric: tabular-nums; }
+#ambMore { transition: opacity .25s; } #ambMore.off { opacity: .4; pointer-events: none; }
+.row.th-head { border-bottom: 0; padding-bottom: 4px; }
+/* performance switches */
+.perf-noanim *, .perf-noanim *::before, .perf-noanim *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+.perf-noglass * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.perf-noglow body { background: var(--bg) !important; } .perf-noglow .kpi { background: var(--card) !important; }
 </style>
 </head>
 <body>
@@ -483,6 +501,25 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
       <div class="frow"><div class="fl"><b data-i="rpc.on"></b><small id="rpcSt"></small></div><input type="checkbox" class="sw" data-set="rpcOn"></div>
       <div class="frow"><div class="fl"><b data-i="rpc.show"></b><small data-i="rpc.showHint"></small></div><div class="chips" id="fRpc"></div></div>
     </div>
+    <div class="card" id="ambCard">
+      <h3><i data-ic="spark"></i><span data-i="amb.title"></span></h3>
+      <div class="row th-head"><span><span data-i="amb.theme"></span><small data-i="amb.themeHint"></small></span></div>
+      <div class="themes" id="themeList"></div>
+      <label class="row"><span><span data-i="amb.fx"></span><small data-i="amb.fxHint"></small></span><input type="checkbox" class="sw" data-amb="fx"></label>
+      <div id="ambMore">
+        <div class="frow"><div class="fl"><b data-i="amb.weather"></b></div><div class="pks wsel" id="weatherSel"></div></div>
+        <div class="frow"><div class="fl"><b data-i="amb.amount"></b></div><span class="alpha"><input type="range" id="ambAmount" min="30" max="200" step="10"><b id="ambAmountV"></b></span></div>
+        <div class="row"><span><span data-i="amb.pile"></span><small data-i="amb.pileHint"></small></span><span class="rbtns"><button type="button" class="btn sm" id="ambClear" data-i="amb.clear"></button><input type="checkbox" class="sw" data-amb="pile"></span></div>
+      </div>
+      <div class="row"><span><span data-i="amb.sky"></span><small id="ambNow"></small></span><span class="rbtns"><button type="button" class="btn sm" id="ambDay" data-i="amb.preview"></button><input type="checkbox" class="sw" data-amb="sky"></span></div>
+      <label class="row"><span><span data-i="amb.deco"></span><small data-i="amb.decoHint"></small></span><input type="checkbox" class="sw" data-amb="deco"></label>
+    </div>
+    <div class="card" id="perfCard">
+      <h3><i data-ic="cpu"></i><span data-i="perf.title"></span></h3>
+      <label class="row"><span><span data-i="perf.anim"></span><small data-i="perf.animHint"></small></span><input type="checkbox" class="sw" data-perf="anim"></label>
+      <label class="row"><span><span data-i="perf.glass"></span><small data-i="perf.glassHint"></small></span><input type="checkbox" class="sw" data-perf="glass"></label>
+      <label class="row"><span><span data-i="perf.glow"></span><small data-i="perf.glowHint"></small></span><input type="checkbox" class="sw" data-perf="glow"></label>
+    </div>
     <div class="card">
       <h3><i data-ic="plug"></i><span data-i="plug.title"></span></h3>
       <div class="row"><span><span data-i="plug.ver"></span><small id="plugInfo"></small></span><button class="btn sm" id="plugBtn2" data-i="plug.install"></button></div>
@@ -583,6 +620,7 @@ async function loadLang(code) {
   document.documentElement.lang = code.replace('_', '-');
   document.querySelectorAll('[data-i]').forEach((n) => (n.textContent = t(n.dataset.i)));
   document.querySelectorAll('[data-ph]').forEach((n) => (n.placeholder = t(n.dataset.ph)));
+  try { if (window.ambUi) window.ambUi(); } catch (e) {}
   render(true);
 }
 
@@ -1261,6 +1299,433 @@ async function tick() {
 tick(); setInterval(tick, 1000);
 setInterval(() => { if (S && !MINI) checkAlert(); }, 1500);
 setInterval(() => { if (S && (S.runs || []).length) updateLive(); }, 250);
+// ---------- performance: what may cost the PC something can be switched off (kept in this panel) ----------
+const PERF = { anim: true, glass: true, glow: true };
+try { Object.assign(PERF, JSON.parse(localStorage.getItem('perf') || '{}')); } catch (e) {}
+function applyPerf() {
+  for (const k of ['anim', 'glass', 'glow']) document.documentElement.classList.toggle('perf-no' + k, !PERF[k]);
+  document.querySelectorAll('[data-perf]').forEach((i) => { i.checked = !!PERF[i.dataset.perf]; });
+}
+document.querySelectorAll('[data-perf]').forEach((i) => { i.onchange = () => { PERF[i.dataset.perf] = i.checked; try { localStorage.setItem('perf', JSON.stringify(PERF)); } catch (e) {} applyPerf(); }; });
+applyPerf();
+(() => {
+if (MINI) return; // the small window stays plain
+// ---------- themes and atmosphere (the same as in Loorek): colours, weather that piles up (rake it with the mouse), the real day and night ----------
+const AMB = { theme: 'orbek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
+try { Object.assign(AMB, JSON.parse(localStorage.getItem('amb') || '{}')); } catch (e) {}
+const saveAmb = () => { try { localStorage.setItem('amb', JSON.stringify(AMB)); } catch (e) {} };
+// acc = accent, g1/vio = the two ends of the gradient, bg/card = surfaces (rgb)
+const THEMES = {
+  orbek: { acc: '179,140,255', g1: '88,101,242', vio: '163,91,255', on: '#14063a', bg: [10, 11, 19], card: [19, 21, 37] },
+  loorek: { acc: '76,195,255', g1: '54,179,255', vio: '138,99,255', on: '#00232f', bg: [10, 11, 18], card: [19, 22, 34] },
+  aurora: { acc: '80,232,180', g1: '40,206,168', vio: '92,140,255', on: '#002a1e', bg: [7, 11, 16], card: [15, 24, 32] },
+  sunset: { acc: '255,154,98', g1: '255,118,86', vio: '226,78,160', on: '#2e1200', bg: [10, 10, 18], card: [24, 20, 34] },
+  sakura: { acc: '255,150,196', g1: '255,118,176', vio: '178,140,255', on: '#33061a', bg: [11, 10, 18], card: [25, 20, 34] },
+  ocean: { acc: '70,170,255', g1: '32,138,255', vio: '40,212,212', on: '#001833', bg: [6, 11, 18], card: [14, 24, 38] },
+  forest: { acc: '140,215,100', g1: '86,186,92', vio: '222,188,80', on: '#0f2600', bg: [8, 11, 15], card: [16, 24, 30] },
+  twitch: { acc: '178,128,255', g1: '145,70,255', vio: '255,110,200', on: '#1c0040', bg: [12, 10, 18], card: [25, 20, 36] },
+  kick: { acc: '83,252,24', g1: '40,214,64', vio: '20,196,150', on: '#0b2b00', bg: [8, 11, 14], card: [16, 23, 28] },
+  autumn: { acc: '255,176,72', g1: '240,128,48', vio: '208,78,60', on: '#2e1800', bg: [10, 10, 17], card: [23, 21, 33] },
+  winter: { acc: '170,218,255', g1: '118,188,255', vio: '188,168,255', on: '#0a2236', bg: [9, 12, 18], card: [19, 25, 36] },
+  graphite: { acc: '222,226,236', g1: '150,160,188', vio: '108,118,158', on: '#10131c', bg: [8, 8, 10], card: [20, 20, 24] },
+};
+const SEASON_THEME = { winter: 'winter', spring: 'sakura', summer: 'forest', autumn: 'autumn' };
+const seasonOf = (d) => { const m = d.getMonth(); return m === 11 || m <= 1 ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn'; };
+const themeKey = () => AMB.theme === 'auto' ? SEASON_THEME[seasonOf(new Date())] : (THEMES[AMB.theme] ? AMB.theme : 'orbek');
+function applyTheme() {
+  const k = themeKey(), t = THEMES[k], s = document.documentElement.style, c = t.card, f = (m) => c.map((x) => Math.round(x * m)).join(',');
+  s.setProperty('--a1-rgb', t.g1); s.setProperty('--a2-rgb', t.vio); s.setProperty('--orb', `rgb(${t.acc})`);
+  s.setProperty('--bg', `rgb(${t.bg})`); s.setProperty('--card', `rgb(${c})`); s.setProperty('--card2', `rgb(${f(1.3)})`); s.setProperty('--card3', `rgb(${f(1.65)})`);
+  s.setProperty('--side', `rgba(${t.bg.map((x, i) => Math.round(x * .55 + [14, 15, 28][i] * .45)).join(',')},.82)`); document.documentElement.dataset.theme = k;
+}
+applyTheme();
+
+// where the user is: the time zone gives the place (a city for the common ones, else the longitude from the offset)
+const TZPOS = {
+  'Europe/Warsaw': [52.2, 21], 'Europe/Berlin': [52.5, 13.4], 'Europe/London': [51.5, -.1], 'Europe/Paris': [48.9, 2.35], 'Europe/Madrid': [40.4, -3.7],
+  'Europe/Rome': [41.9, 12.5], 'Europe/Prague': [50.1, 14.4], 'Europe/Vienna': [48.2, 16.4], 'Europe/Amsterdam': [52.4, 4.9], 'Europe/Brussels': [50.85, 4.35],
+  'Europe/Lisbon': [38.7, -9.1], 'Europe/Kyiv': [50.45, 30.5], 'Europe/Kiev': [50.45, 30.5], 'Europe/Moscow': [55.75, 37.6], 'Europe/Istanbul': [41, 29],
+  'Europe/Stockholm': [59.3, 18.1], 'Europe/Helsinki': [60.2, 24.9], 'Europe/Oslo': [59.9, 10.75], 'Europe/Dublin': [53.35, -6.25], 'Europe/Athens': [38, 23.7],
+  'Europe/Vilnius': [54.7, 25.3], 'Europe/Minsk': [53.9, 27.55], 'Europe/Budapest': [47.5, 19.05], 'Europe/Bucharest': [44.4, 26.1],
+  'America/New_York': [40.7, -74], 'America/Chicago': [41.9, -87.6], 'America/Denver': [39.7, -105], 'America/Los_Angeles': [34, -118.2], 'America/Toronto': [43.65, -79.4],
+  'America/Sao_Paulo': [-23.5, -46.6], 'America/Mexico_City': [19.4, -99.1], 'America/Argentina/Buenos_Aires': [-34.6, -58.4],
+  'Asia/Tokyo': [35.7, 139.7], 'Asia/Shanghai': [31.2, 121.5], 'Asia/Seoul': [37.55, 127], 'Asia/Kolkata': [22.6, 88.4], 'Asia/Dubai': [25.2, 55.3], 'Asia/Singapore': [1.35, 103.8],
+  'Australia/Sydney': [-33.9, 151.2], 'Australia/Melbourne': [-37.8, 145], 'Pacific/Auckland': [-36.85, 174.8], 'Africa/Johannesburg': [-26.2, 28], 'Africa/Cairo': [30, 31.2],
+};
+const PLACE = (() => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (TZPOS[tz]) return { tz, lat: TZPOS[tz][0], lon: TZPOS[tz][1] };
+  const y = new Date().getFullYear(), std = Math.max(new Date(y, 0, 1).getTimezoneOffset(), new Date(y, 6, 1).getTimezoneOffset());
+  const lat = /^(Australia|Pacific\/Auckland|America\/(Argentina|Santiago|Sao_Paulo|Montevideo)|Africa\/Johannesburg)/.test(tz) ? -33 : /^Asia/.test(tz) ? 30 : /^America/.test(tz) ? 38 : /^Africa/.test(tz) ? 5 : 50;
+  return { tz: tz || 'UTC', lat, lon: -std / 4 };
+})();
+const RAD = Math.PI / 180;
+// the sun's height over the horizon (degrees) and its hour angle (minus = morning)
+function sunAt(t) {
+  const d = t / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * RAD, q = 280.459 + .98564736 * d;
+  const L = (q + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * RAD, e = (23.439 - .00000036 * d) * RAD;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24, h = (gmst * 15 + PLACE.lon) * RAD - ra, la = PLACE.lat * RAD;
+  return { alt: Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(h)) / RAD, ha: Math.atan2(Math.sin(h), Math.cos(h)) / RAD };
+}
+const moonAge = (t) => (((t / 864e5 + 2440587.5 - 2451550.1) / 29.530588853) % 1 + 1) % 1; // 0 new, .5 full
+function sunTimes(t) {
+  const d0 = new Date(t); d0.setHours(0, 0, 0, 0); let up = null, down = null, prev = sunAt(+d0).alt;
+  for (let m = 5; m <= 1440; m += 5) { const a = sunAt(+d0 + m * 6e4).alt; if (prev < -.83 && a >= -.83 && !up) up = +d0 + m * 6e4; if (prev >= -.83 && a < -.83) down = +d0 + m * 6e4; prev = a; }
+  return { up, down };
+}
+const phaseOf = (s) => s.alt < -12 ? 'night' : s.alt < -.8 ? (s.ha < 0 ? 'dawn' : 'dusk') : s.alt < 10 ? (s.ha < 0 ? 'morning' : 'evening') : 'day';
+
+// the clock the sky follows: real time, or a whole day in 24 s for "show a whole day"
+let warp = null;
+const skyNow = () => warp ? warp.from + (performance.now() - warp.t0) * 3600 : Date.now();
+
+// ---------- the sky behind everything ----------
+const SKY = [ // altitude, colour at the top, colour at the bottom, strength
+  [-18, [5, 8, 26], [12, 18, 48], .62], [-10, [12, 16, 50], [46, 34, 88], .56], [-4, [30, 36, 92], [190, 96, 96], .5],
+  [1, [52, 80, 150], [255, 150, 92], .46], [8, [60, 116, 190], [150, 186, 226], .3], [30, [56, 124, 206], [116, 176, 232], .22],
+];
+const mixc = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k));
+function skyCols(s) {
+  let i = 0; while (i < SKY.length - 1 && s.alt > SKY[i + 1][0]) i++;
+  const A = SKY[i], B = SKY[Math.min(i + 1, SKY.length - 1)], k = B === A ? 0 : Math.max(0, Math.min(1, (s.alt - A[0]) / (B[0] - A[0])));
+  let top = mixc(A[1], B[1], k), bot = mixc(A[2], B[2], k);
+  if (s.ha > 0 && s.alt < 8 && s.alt > -12) bot = mixc(bot, [222, 90, 140], .25); // evenings go pink, mornings stay gold
+  return { top, bot, a: A[3] + (B[3] - A[3]) * k };
+}
+// the sky and the rain go behind the tiles; the rest of the weather goes over them
+const sky = el('canvas'); sky.id = 'skyc'; const rainc = el('canvas'); rainc.id = 'rainc'; const wx = el('canvas'); wx.id = 'wxc';
+document.body.append(sky, rainc, wx);
+const sctx = sky.getContext('2d'), rctx = rainc.getContext('2d'), ctx = wx.getContext('2d');
+let W = 0, H = 0, DPR = 1, stars = [];
+function sizeAll() {
+  DPR = Math.min(window.devicePixelRatio || 1, 1.5); const w = innerWidth, h = innerHeight;
+  for (const c of [sky, rainc, wx]) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0); rctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (w !== W) resample(w); W = w; H = h;
+  stars = []; for (let i = 0; i < 130; i++) stars.push({ x: Math.random() * w, y: Math.random() * h * .72, r: Math.random() < .12 ? 1.4 : Math.random() * .8 + .35, p: Math.random() * 6.3, s: .6 + Math.random() * 1.8 });
+  skyDirty = true;
+}
+let skyDirty = true, skyAt = 0, shoot = null;
+function drawSky(now) {
+  const t = skyNow(), s = sunAt(t), c = skyCols(s);
+  sctx.clearRect(0, 0, W, H);
+  const g = sctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, `rgba(${c.top},${c.a})`); g.addColorStop(1, `rgba(${c.bot},${c.a * .9})`); sctx.fillStyle = g; sctx.fillRect(0, 0, W, H);
+  // the sun walks from left (morning) to right (evening); near the horizon it is a wide warm glow
+  if (s.alt > -8) {
+    const x = W * (.5 + Math.max(-1, Math.min(1, s.ha / 110)) * .46), y = H * (.62 - Math.max(-.1, Math.sin(s.alt * RAD)) * 1.1);
+    const k = Math.min(1, (s.alt + 8) / 10), r = s.alt < 6 ? W * .55 : W * .32, warm = s.alt < 6;
+    const sg = sctx.createRadialGradient(x, y, 0, x, y, r);
+    sg.addColorStop(0, warm ? `rgba(255,170,90,${.32 * k})` : `rgba(255,236,190,${.2 * k})`); sg.addColorStop(.35, warm ? `rgba(255,110,90,${.1 * k})` : `rgba(255,220,160,${.06 * k})`); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    sctx.fillStyle = sg; sctx.fillRect(0, 0, W, H);
+    if (s.alt > -1) { sctx.fillStyle = `rgba(255,${warm ? 200 : 244},${warm ? 140 : 210},${.5 * k})`; sctx.beginPath(); sctx.arc(x, y, 14, 0, 7); sctx.fill(); }
+  }
+  // night: stars (they twinkle), now and then a shooting star, and the moon in its real phase
+  const night = Math.max(0, Math.min(1, (-s.alt - 3) / 8));
+  if (night > 0) {
+    for (const st of stars) { const a = night * (.35 + .65 * (.5 + .5 * Math.sin(now / 1000 * st.s + st.p))); sctx.fillStyle = `rgba(230,236,255,${a * .85})`; sctx.fillRect(st.x, st.y, st.r, st.r); }
+    if (!shoot && Math.random() < .004) shoot = { x: Math.random() * W * .8 + W * .1, y: Math.random() * H * .3, t: now };
+    if (shoot) {
+      const k = (now - shoot.t) / 900; if (k > 1) shoot = null;
+      else { const x = shoot.x + k * 260, y = shoot.y + k * 110, gr = sctx.createLinearGradient(x - 90, y - 38, x, y); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, `rgba(255,255,255,${.8 * night * (1 - k)})`); sctx.strokeStyle = gr; sctx.lineWidth = 1.4; sctx.beginPath(); sctx.moveTo(x - 90, y - 38); sctx.lineTo(x, y); sctx.stroke(); }
+    }
+    const age = moonAge(t), mx = W * .84, my = H * .17, R = 17, lit = 1 - Math.abs(age - .5) * 2;
+    const mg = sctx.createRadialGradient(mx, my, R * .6, mx, my, R * 5); mg.addColorStop(0, `rgba(220,230,255,${.13 * night * (.3 + lit)})`); mg.addColorStop(1, 'rgba(0,0,0,0)');
+    sctx.fillStyle = mg; sctx.fillRect(mx - R * 5, my - R * 5, R * 10, R * 10);
+    sctx.save(); sctx.globalAlpha = night;
+    sctx.fillStyle = 'rgba(160,170,200,.12)'; sctx.beginPath(); sctx.arc(mx, my, R, 0, 7); sctx.fill(); // the dark part shows faintly
+    // the lit part: half a disc plus (or minus) an ellipse for the terminator
+    const wax = age < .5, ph = Math.cos(age * 2 * Math.PI); // 1 new, -1 full
+    sctx.fillStyle = '#f1f3ff'; sctx.beginPath();
+    sctx.arc(mx, my, R, -Math.PI / 2, Math.PI / 2, !wax);
+    sctx.ellipse(mx, my, Math.abs(ph) * R, R, 0, Math.PI / 2, -Math.PI / 2, ph > 0 ? wax : !wax);
+    sctx.fill(); sctx.restore();
+  }
+  skyAt = now; skyDirty = false;
+}
+
+// ---------- the weather ----------
+const COL = 3;           // the piles are kept in 3 px columns
+let ground = new Float32Array(1), water = 0, wave = new Float32Array(1), wvel = new Float32Array(1), leafH = new Float32Array(1);
+function resample(w) {
+  const n = Math.ceil(w / COL) + 2, re = (a) => { const b = new Float32Array(n); for (let i = 0; i < n; i++) b[i] = a[Math.min(a.length - 1, Math.floor(i * a.length / n))] || 0; return b; };
+  ground = re(ground); leafH = re(leafH); wave = new Float32Array(n); wvel = new Float32Array(n);
+  if (W) for (const l of settled) l.x *= w / W;
+}
+let flakes = [], drops = [], leaves = [], settled = [], bits = [], bugs = [], rockets = [], ripples = [];
+const ledges = new Map(); // a tile's place → the snow lying on its top edge
+const mouse = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
+addEventListener('pointermove', (e) => { const now = performance.now(), dt = Math.max(8, now - mouse.t); if (now - mouse.t < 120) { mouse.vx = mouse.vx * .4 + (e.clientX - mouse.x) / dt * 1000 * .6; mouse.vy = mouse.vy * .4 + (e.clientY - mouse.y) / dt * 1000 * .6; } else { mouse.vx = mouse.vy = 0; } mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = now; }, { passive: true });
+document.documentElement.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+const rnd = (a, b) => a + Math.random() * (b - a);
+const LEAF_COLS = ['#e8833a', '#d9542b', '#f2b33d', '#b5452a', '#c9772f', '#9c5a2b', '#e0a03a'];
+const PETAL_COLS = ['#ffc1dc', '#ffd6e8', '#ffb0cf', '#ffe3ef', '#f7a8c8'];
+function wantNow() {
+  if (!AMB.fx) return {};
+  const d = new Date(), k = AMB.amount / 100;
+  let w;
+  if (AMB.weather === 'auto') {
+    const m = d.getMonth(), seed = d.getFullYear() * 400 + m * 32 + d.getDate(), r = (n) => (((Math.sin(seed * 12.9898 + n * 78.233) * 43758.5453) % 1) + 1) % 1;
+    w = m === 11 || m <= 1 ? { snow: 1 } : m === 2 ? (r(1) < .5 ? { rain: .7 } : { snow: .5, rain: .3 }) : m === 3 ? (r(1) < .45 ? { rain: .8 } : { petals: 1 }) : m === 4 ? { petals: 1 }
+      : m <= 7 ? (r(2) < .25 ? { rain: .9 } : { summer: 1 }) : m === 8 ? { leaves: .5 } : m === 9 ? (r(3) < .35 ? { leaves: .8, rain: .5 } : { leaves: 1 }) : { leaves: .55, rain: .8 };
+  } else w = AMB.weather === 'none' ? {} : { [AMB.weather]: 1 };
+  for (const x in w) w[x] *= k;
+  return w;
+}
+let WANT = wantNow(); setInterval(() => { WANT = wantNow(); }, 60000);
+const wantN = (k, base) => Math.round((WANT[k] || 0) * base * Math.min(1.4, Math.max(.5, W / 1100)));
+const newFlake = (top) => ({ x: rnd(-20, W + 20), y: top ? rnd(-20, H) : -8, r: Math.random() < .2 ? rnd(2.2, 3.4) : rnd(.9, 2.1), vy: 0, p: rnd(0, 6.3), s: rnd(.6, 1.6) });
+const newDrop = (top) => { const z = Math.random(); return { x: rnd(-40, W + 40), y: top ? rnd(-H, H) : rnd(-60, -10), z, l: 7 + z * 15, v: 420 + z * 520 }; };
+const newLeaf = (top, petal) => ({ x: rnd(-30, W + 30), y: top ? rnd(-H, 0) : -16, vx: rnd(-20, 20), vy: rnd(28, 55), a: rnd(0, 6.3), va: rnd(-2.4, 2.4), p: rnd(0, 6.3), s: petal ? rnd(3.2, 4.8) : rnd(5, 8), c: (petal ? PETAL_COLS : LEAF_COLS)[Math.floor(Math.random() * (petal ? 5 : 7))], petal, air: true });
+const windNow = (t) => Math.sin(t / 9000) * 18 + Math.sin(t / 3100) * 7;
+const gIdx = (x) => Math.max(0, Math.min(ground.length - 1, Math.round(x / COL)));
+const MAXG = 24, MAXW = 12, MAXL = 18;
+function scanLedges() {
+  const sel = '.card, .kpi, .q', seen = new Set(), now = Date.now(), mainEl = document.querySelector('main'), sc = mainEl ? mainEl.scrollTop : 0;
+  if (AMB.fx && (WANT.snow || WANT.rain || ledges.size)) for (const n of document.querySelectorAll(sel)) {
+    if (n.closest('.dlg, .updscr, .ddmenu') || (n.parentElement && n.parentElement.closest(sel))) continue;
+    const r = n.getBoundingClientRect(); if (r.width < 60 || r.height < 20 || r.bottom < 0 || r.top > H || !n.offsetParent) continue;
+    // keyed by where the tile sits (not the element: tiles are redrawn on every refresh)
+    const tab = n.closest('.page'), key = (tab ? tab.id : 'x') + ':' + Math.round(r.left / 4) + ':' + Math.round(r.width / 4) + ':' + Math.round((r.top + (mainEl && mainEl.contains(n) ? sc : 0)) / 6);
+    if (seen.has(key)) continue; seen.add(key);
+    let L = ledges.get(key); const cols = Math.max(2, Math.floor((r.width - 16) / COL));
+    if (!L) { L = { h: new Float32Array(cols) }; ledges.set(key, L); }
+    if (L.h.length !== cols) { const o = L.h, h = new Float32Array(cols); for (let i = 0; i < cols; i++) h[i] = o[Math.floor(i * o.length / cols)]; L.h = h; }
+    L.x = r.left + 8; L.y = r.top; L.w = r.width - 16; L.seen = now;
+  }
+  for (const [k, L] of ledges) if (!seen.has(k)) { L.x = null; if (now - (L.seen || 0) > 120000) ledges.delete(k); }
+}
+setInterval(scanLedges, 300); addEventListener('scroll', scanLedges, true);
+const ledgeMax = (L, i) => 6.5 * Math.min(1, (i + 1) / 4, (L.h.length - i) / 4);
+function powder(x, y, vx, vy, n, col) { for (let i = 0; i < n && bits.length < 260; i++) bits.push({ x, y, vx: vx + rnd(-40, 40), vy: vy + rnd(-80, 10), r: rnd(.8, 1.8), c: col, life: 1 }); }
+const KER = [.08, .17, .5, .17, .08];
+function deposit(h, c, area, cap) { for (let k = -2; k <= 2; k++) { const i = c + k; if (i < 0 || i >= h.length) continue; const m = cap(i); if (h[i] < m) h[i] = Math.min(m, h[i] + area * KER[k + 2]); } }
+const capG = () => MAXG;
+function landSnow(x, area) { deposit(ground, gIdx(x), area, capG); }
+function rake(dt) {
+  if (!AMB.pile || performance.now() - mouse.t > 140) return;
+  const sp = Math.hypot(mouse.vx, mouse.vy); if (sp < 30) return;
+  const R = 18, i0 = gIdx(mouse.x), dir = Math.sign(mouse.vx) || 1, f = Math.min(1.5, sp / 380);
+  // the ground: snow is pushed ahead of the pointer and puffs up as powder
+  if (mouse.y > H - ground[i0] - 14) {
+    for (let i = Math.max(0, i0 - 6); i <= Math.min(ground.length - 1, i0 + 6); i++) {
+      const k = 1 - Math.abs(i - i0) / 7, take = Math.min(ground[i], k * f * 60 * dt * 1.6); if (take <= 0) continue;
+      ground[i] -= take; const to = Math.max(0, Math.min(ground.length - 1, i + dir * (6 + Math.round(Math.abs(mouse.vx) / 160)))); ground[to] = Math.min(MAXG + 4, ground[to] + take * .9);
+      if (Math.random() < .35) powder(i * COL, H - ground[i], mouse.vx * .25, -rnd(60, 180) * f, 1, '235,242,255');
+    }
+  }
+  // the leaves on the ground fly up from under the pointer
+  for (const l of settled) if (Math.abs(l.x - mouse.x) < R + 4 && mouse.y > l.y - 16) { l.air = true; l.vx = mouse.vx * rnd(.25, .5) + rnd(-30, 30); l.vy = -rnd(90, 240) * Math.min(1.3, f + .3); l.va = rnd(-6, 6); leafH[gIdx(l.x)] = Math.max(0, leafH[gIdx(l.x)] - .9); }
+  // the snow on the cards is wiped off and falls down
+  for (const L of ledges.values()) {
+    if (L.x == null || mouse.x < L.x - 6 || mouse.x > L.x + L.w + 6) continue;
+    const c = Math.round((mouse.x - L.x) / COL); if (c < 0 || c >= L.h.length || Math.abs(mouse.y - (L.y - L.h[c] / 2)) > 9) continue;
+    for (let i = Math.max(0, c - 5); i <= Math.min(L.h.length - 1, c + 5); i++) { const take = L.h[i] * Math.min(1, f * .8); if (take > .05) { L.h[i] -= take; powder(L.x + i * COL, L.y - 2, mouse.vx * .2, -rnd(20, 90), take > 1.5 ? 2 : 1, '235,242,255'); } }
+  }
+  // the puddle: the pointer makes waves
+  if (water > .5 && mouse.y > H - water - 16) { for (let i = Math.max(1, i0 - 3); i <= Math.min(wave.length - 2, i0 + 3); i++) wvel[i] += dir * f * 1.2 * (i - i0 === 0 ? 1 : .5); if (sp > 500 && Math.random() < .5) powder(mouse.x, H - water, mouse.vx * .3, -rnd(80, 200), 2, '150,200,255'); }
+}
+let lastT = 0, wxAt = 0, saveAt = 0;
+function step(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
+  const wind = windNow(now), snowing = WANT.snow > 0, raining = WANT.rain > 0;
+  // keep the number of particles at what the weather wants
+  const nf = wantN('snow', 95), nd = wantN('rain', 95), nl = wantN('leaves', 26), np = wantN('petals', 30), nb = WANT.summer ? Math.round(18 * WANT.summer) : 0;
+  { const fill = !flakes.length; while (flakes.length < nf) flakes.push(newFlake(fill)); } if (flakes.length > nf) flakes.length = Math.max(nf, flakes.length - 2);
+  { const fill = !drops.length; while (drops.length < nd) drops.push(newDrop(fill)); } if (drops.length > nd) drops.length = Math.max(nd, drops.length - 3);
+  const airL = leaves.filter((l) => !l.petal).length, airP = leaves.length - airL;
+  if (airL < nl && Math.random() < .3) leaves.push(newLeaf(false, false)); if (airP < np && Math.random() < .4) leaves.push(newLeaf(false, true));
+  while (bugs.length < nb) bugs.push({ x: rnd(0, W), y: rnd(H * .35, H), vx: rnd(-20, 20), vy: rnd(-12, 12), p: rnd(0, 6.3) }); if (bugs.length > nb) bugs.length = nb;
+  // snow
+  for (let i = flakes.length - 1; i >= 0; i--) {
+    const f = flakes[i]; f.p += dt * f.s; f.vy = 22 + f.r * 13; f.y += f.vy * dt; f.x += (wind * .6 + Math.sin(f.p) * 14) * dt;
+    let landed = false;
+    if (AMB.pile) for (const L of ledges.values()) {
+      if (L.x == null || f.x < L.x || f.x > L.x + L.w) continue; const c = Math.floor((f.x - L.x) / COL), top = L.y - L.h[c];
+      if (f.y >= top && f.y - f.vy * dt < top + 3) { if (L.h[c] < ledgeMax(L, c) - .05) { deposit(L.h, c, f.r * 2.2, (i) => ledgeMax(L, i)); landed = true; } break; }
+    }
+    if (!landed && f.y >= H - (AMB.pile ? ground[gIdx(f.x)] : 0)) { if (AMB.pile) landSnow(f.x, f.r * 2.4); landed = true; }
+    if (landed || f.x < -40 || f.x > W + 40) { if (flakes.length > nf) flakes.splice(i, 1); else flakes[i] = newFlake(false); }
+  }
+  // rain: drops splash on the cards and fill a puddle at the bottom
+  for (let i = drops.length - 1; i >= 0; i--) {
+    const d = drops[i], py = d.y; d.y += d.v * dt; d.x += wind * 2.2 * dt; let hit = false;
+    if (d.z > .45) for (const L of ledges.values()) if (L.x != null && d.x > L.x && d.x < L.x + L.w && d.y >= L.y && py < L.y) { if (Math.random() < .3) powder(d.x, L.y - 1, rnd(-25, 25), -rnd(30, 80), 1, '190,215,255'); hit = true; break; }
+    if (!hit && d.y >= H - water - (1 - d.z) * 26) { hit = true; const sy = H - water - (1 - d.z) * 26; if (d.z > .55) { if (AMB.pile) { water = Math.min(MAXW, water + .0013); if (water > .5) wvel[gIdx(d.x)] -= .7; } if (ripples.length < 60) ripples.push({ x: d.x, y: sy, r: 1, m: 6 + d.z * 8, life: 1 }); if (Math.random() < .25) powder(d.x, sy - 1, rnd(-25, 25), -rnd(40, 90), 1, '190,215,255'); } }
+    if (hit) { if (drops.length > nd) drops.splice(i, 1); else drops[i] = newDrop(false); }
+  }
+  for (let i = ripples.length - 1; i >= 0; i--) { const r = ripples[i]; r.r += (r.m - r.r) * dt * 6; r.life -= dt * 2.2; if (r.life <= 0) ripples.splice(i, 1); }
+  // the puddle's waves
+  if (water > .3) { for (let i = 1; i < wave.length - 1; i++) wvel[i] += (wave[i - 1] + wave[i + 1] - 2 * wave[i]) * .45 - wave[i] * .03; for (let i = 0; i < wave.length; i++) { wvel[i] *= .975; wave[i] = Math.max(-water, Math.min(6, wave[i] + wvel[i] * dt * 30)); } }
+  if (!raining && water > 0) water = Math.max(0, water - dt * .02); // it dries out slowly
+  // leaves and petals: they flutter, land, pile up, and fly when raked
+  for (let i = leaves.length - 1; i >= 0; i--) {
+    const l = leaves[i]; if (!l.air) continue;
+    l.p += dt * 2; l.a += l.va * dt;
+    if (l.vy < 0 || Math.abs(l.vx) > 60) { l.vy += 520 * dt; l.vx *= Math.pow(.6, dt); } else { l.vy += (40 - l.vy) * dt * 1.5; l.vx += ((wind * .9 + Math.sin(l.p) * 34) - l.vx) * dt * 1.2; }
+    l.x += l.vx * dt; l.y += l.vy * dt;
+    const gy = H - (AMB.pile ? Math.max(ground[gIdx(l.x)], water) + leafH[gIdx(l.x)] : 0);
+    if (l.y >= gy && l.vy > 0) {
+      if (!AMB.pile || l.x < 0 || l.x > W) { leaves.splice(i, 1); continue; }
+      l.air = false; l.y = gy - rnd(0, 1.5); l.va = 0; leafH[gIdx(l.x)] = Math.min(MAXL, leafH[gIdx(l.x)] + (l.petal ? .35 : .8)); l.born = now; settled.push(l); leaves.splice(i, 1);
+    } else if (l.x < -60 || l.x > W + 60 || l.y > H + 30) leaves.splice(i, 1);
+  }
+  for (let i = settled.length - 1; i >= 0; i--) { const l = settled[i]; if (l.air) { settled.splice(i, 1); leaves.push(l); } }
+  const capL = 280; if (settled.length > capL) { const o = settled.splice(0, settled.length - capL); for (const l of o) leafH[gIdx(l.x)] = Math.max(0, leafH[gIdx(l.x)] - (l.petal ? .35 : .8)); }
+  // when nothing falls any more, the piles melt or fade away slowly
+  if (!snowing) { for (let i = 0; i < ground.length; i++) ground[i] = Math.max(0, ground[i] - dt * .05); for (const L of ledges.values()) for (let i = 0; i < L.h.length; i++) L.h[i] = Math.max(0, L.h[i] - dt * .04); }
+  if (!WANT.leaves && !WANT.petals && settled.length && Math.random() < dt * .25) { const l = settled.shift(); leafH[gIdx(l.x)] = Math.max(0, leafH[gIdx(l.x)] - .8); }
+  // the snow on the ground (and on the cards) slumps a little, like real snow
+  for (const L of ledges.values()) { const h = L.h; for (let i = 0; i < h.length - 1; i++) { const d = h[i] - h[i + 1]; if (Math.abs(d) > .9) { const m = (Math.abs(d) - .9) * .3 * Math.sign(d); h[i] -= m; h[i + 1] += m; } } }
+  for (let i = 0; i < ground.length - 1; i++) { const d = ground[i] - ground[i + 1]; if (Math.abs(d) > 1.4) { const m = (Math.abs(d) - 1.4) * .22 * Math.sign(d); ground[i] -= m; ground[i + 1] += m; } }
+  // powder and splashes
+  for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.vy += 600 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt * .9; if (b.vy > 0 && b.y >= H - Math.max(ground[gIdx(b.x)], water)) { if (b.c[0] === '2' && AMB.pile) landSnow(b.x, b.r * 1.2); bits.splice(i, 1); } else if (b.life <= 0) bits.splice(i, 1); }
+  // fireflies keep away from the pointer
+  for (const b of bugs) { b.p += dt; b.vx += rnd(-40, 40) * dt; b.vy += rnd(-40, 40) * dt; const dx = b.x - mouse.x, dy = b.y - mouse.y, d2 = dx * dx + dy * dy; if (d2 < 9000) { b.vx += dx / Math.sqrt(d2 + 1) * 300 * dt; b.vy += dy / Math.sqrt(d2 + 1) * 300 * dt; } b.vx *= .98; b.vy *= .98; b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < 0 || b.x > W) b.vx *= -1; if (b.y < H * .25 || b.y > H - 4) b.vy *= -1; }
+  rake(dt);
+  if (now - saveAt > 20000) { saveAt = now; savePiles(); }
+}
+function drawWx(now) {
+  ctx.clearRect(0, 0, W, H); const t = skyNow(), s = sunAt(t), night = Math.max(0, Math.min(1, (-s.alt - 2) / 8));
+  // decorations: lights along the top in December, fireworks on New Year's Eve
+  const d = new Date(), m = d.getMonth(), dd = d.getDate();
+  if (AMB.deco && AMB.fx && (m === 11 || (m === 0 && dd <= 6))) drawLights(now);
+  if (AMB.deco && AMB.fx && ((m === 11 && dd === 31 && d.getHours() >= 20) || (m === 0 && dd === 1 && d.getHours() < 2))) fireworks(now);
+  // summer: fireflies at night, pollen in the light of day
+  for (const b of bugs) {
+    if (night > .2) { const a = (.45 + .55 * Math.sin(b.p * 3)) * night; const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 9); g.addColorStop(0, `rgba(220,255,120,${a})`); g.addColorStop(1, 'rgba(220,255,120,0)'); ctx.fillStyle = g; ctx.fillRect(b.x - 9, b.y - 9, 18, 18); }
+    else { ctx.fillStyle = `rgba(255,236,170,${.35 + .2 * Math.sin(b.p * 2)})`; ctx.fillRect(b.x, b.y, 1.6, 1.6); }
+  }
+  // rain, behind the tiles, in three depths: far drops are short, thin and faint; each streak fades towards its tail
+  rctx.clearRect(0, 0, W, H);
+  if (drops.length) {
+    const sl = windNow(now) * 2.2 / 700;
+    for (const [lo, hi, a, w] of [[0, .35, .16, .7], [.35, .7, .26, .9], [.7, 1.01, .38, 1.2]]) {
+      rctx.lineWidth = w; rctx.lineCap = 'round';
+      rctx.strokeStyle = `rgba(185,212,255,${a * .45})`; rctx.beginPath(); for (const r of drops) if (r.z >= lo && r.z < hi) { rctx.moveTo(r.x - sl * r.l, r.y - r.l); rctx.lineTo(r.x - sl * r.l * .45, r.y - r.l * .45); } rctx.stroke();
+      rctx.strokeStyle = `rgba(205,226,255,${a})`; rctx.beginPath(); for (const r of drops) if (r.z >= lo && r.z < hi) { rctx.moveTo(r.x - sl * r.l * .45, r.y - r.l * .45); rctx.lineTo(r.x, r.y); } rctx.stroke();
+    }
+  }
+  // rings where drops hit the ground or the puddle
+  if (ripples.length) { ctx.lineWidth = 1; for (const r of ripples) { ctx.strokeStyle = `rgba(200,225,255,${r.life * .45})`; ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * .28, 0, 0, 6.29); ctx.stroke(); } }
+  // snowflakes
+  if (flakes.length) { ctx.fillStyle = 'rgba(240,246,255,.9)'; ctx.beginPath(); for (const f of flakes) { ctx.moveTo(f.x + f.r, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.29); } ctx.fill(); }
+  // snow on the cards
+  for (const L of ledges.values()) {
+    if (L.x == null) continue; let any = false; for (let i = 0; i < L.h.length; i++) if (L.h[i] > .2) { any = true; break; } if (!any) continue;
+    ctx.beginPath(); ctx.moveTo(L.x, L.y + 1);
+    for (let i = 0; i < L.h.length; i++) ctx.lineTo(L.x + i * COL, L.y + 1 - L.h[i]);
+    ctx.lineTo(L.x + (L.h.length - 1) * COL, L.y + 1); ctx.closePath();
+    ctx.fillStyle = 'rgba(244,248,255,.95)'; ctx.fill(); ctx.strokeStyle = 'rgba(170,200,240,.35)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  // the snow drift on the ground
+  if (ground.some((v) => v > .3)) {
+    const g = ctx.createLinearGradient(0, H - MAXG, 0, H); g.addColorStop(0, 'rgba(248,251,255,.96)'); g.addColorStop(1, 'rgba(196,214,240,.95)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H);
+    for (let i = 0; i < ground.length; i++) ctx.lineTo(i * COL, H - ground[i]); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i < ground.length; i++) { const y = H - ground[i] + .5; if (ground[i] > .3) i && ground[i - 1] > .3 ? ctx.lineTo(i * COL, y) : ctx.moveTo(i * COL, y); } ctx.stroke();
+  }
+  // the puddle
+  if (water > .3) {
+    const g = ctx.createLinearGradient(0, H - water - 4, 0, H); g.addColorStop(0, 'rgba(120,175,255,.34)'); g.addColorStop(1, 'rgba(40,90,190,.5)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H); for (let i = 0; i < wave.length; i++) ctx.lineTo(i * COL, H - water - wave[i]); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(200,228,255,.6)'; ctx.beginPath(); for (let i = 0; i < wave.length; i++) i ? ctx.lineTo(i * COL, H - water - wave[i]) : ctx.moveTo(0, H - water - wave[0]); ctx.stroke();
+  }
+  // leaves and petals (lying and in the air)
+  for (const arr of [settled, leaves]) for (const l of arr) {
+    ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.a); if (l.air) ctx.scale(1, .55 + .45 * Math.abs(Math.sin(l.p))); ctx.fillStyle = l.c;
+    ctx.beginPath(); if (l.petal) ctx.ellipse(0, 0, l.s, l.s * .62, 0, 0, 6.29); else { ctx.moveTo(-l.s, 0); ctx.quadraticCurveTo(0, -l.s * .8, l.s, 0); ctx.quadraticCurveTo(0, l.s * .8, -l.s, 0); }
+    ctx.fill(); if (!l.petal) { ctx.strokeStyle = 'rgba(80,30,10,.45)'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(-l.s, 0); ctx.lineTo(l.s * 1.15, 0); ctx.stroke(); } ctx.restore();
+  }
+  // powder and splashes
+  for (const b of bits) { ctx.fillStyle = `rgba(${b.c},${Math.max(0, b.life) * .9})`; ctx.fillRect(b.x, b.y, b.r, b.r); }
+}
+const BULBS = ['255,70,80', '90,230,120', '255,200,70', '90,170,255', '255,120,220'];
+function drawLights(now) {
+  const x0 = (document.querySelector('aside') || { offsetWidth: 0 }).offsetWidth, span = 150, sag = 13, sway = Math.sin(now / 1400) * 2;
+  ctx.strokeStyle = 'rgba(30,40,30,.9)'; ctx.lineWidth = 1.4; ctx.beginPath();
+  const yAt = (x) => { const k = ((x - x0) % span) / span; return 3 + sag * 4 * k * (1 - k) + sway * Math.sin(k * Math.PI); };
+  for (let x = x0; x <= W; x += 4) x === x0 ? ctx.moveTo(x, yAt(x)) : ctx.lineTo(x, yAt(x)); ctx.stroke();
+  let n = 0;
+  for (let x = x0 + 18; x < W; x += 30, n++) {
+    const y = yAt(x) + 5, c = BULBS[n % 5], near = Math.hypot(mouse.x - x, mouse.y - y) < 40, on = near || Math.sin(now / 700 + n * 1.7) > -.55, a = on ? 1 : .25;
+    if (on) { const g = ctx.createRadialGradient(x, y, 0, x, y, near ? 20 : 13); g.addColorStop(0, `rgba(${c},${near ? .55 : .35})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(x - 20, y - 20, 40, 40); }
+    ctx.fillStyle = `rgba(${c},${a})`; ctx.beginPath(); ctx.ellipse(x, y, 2.8, 4.2, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = 'rgba(60,70,60,.95)'; ctx.fillRect(x - 1.6, y - 6.5, 3.2, 2.6);
+  }
+}
+function fireworks(now) {
+  if (rockets.length < 3 && Math.random() < .012) rockets.push({ x: rnd(W * .25, W * .95), y: H, vy: -rnd(320, 420), top: rnd(H * .12, H * .4), c: BULBS[Math.floor(Math.random() * 5)], sparks: null, t: now });
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    if (!r.sparks) { r.y += r.vy / 30; ctx.fillStyle = 'rgba(255,230,180,.9)'; ctx.fillRect(r.x, r.y, 2, 5); if (r.y <= r.top) { r.sparks = []; for (let k = 0; k < 46; k++) { const a = k / 46 * 6.29, v = rnd(60, 150); r.sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v }); } r.t = now; } continue; }
+    const k = (now - r.t) / 1600; if (k > 1) { rockets.splice(i, 1); continue; }
+    ctx.fillStyle = `rgba(${r.c},${(1 - k) * .85})`; for (const p of r.sparks) { p.x += p.vx / 30; p.y += p.vy / 30; p.vy += 3; p.vx *= .985; ctx.fillRect(p.x, p.y, 2, 2); }
+  }
+}
+// the piles survive closing the window (for a few hours)
+function savePiles() {
+  if (!AMB.pile) return;
+  const q = (a) => Array.from(a, (v) => Math.round(v * 10) / 10);
+  try { localStorage.setItem('ambPile', JSON.stringify({ t: Date.now(), w: W, g: q(ground), water, leaves: settled.slice(-160).map((l) => [Math.round(l.x), Math.round(H - l.y), +l.a.toFixed(2), l.c, l.s, l.petal ? 1 : 0]) })); } catch (e) {}
+}
+function loadPiles() {
+  try {
+    const p = JSON.parse(localStorage.getItem('ambPile') || 'null'); if (!p || Date.now() - p.t > 6 * 3600e3 || !AMB.pile) return;
+    const k = W / (p.w || W); ground = Float32Array.from(p.g); resample(W); water = p.water || 0;
+    for (const [x, hy, a, c, sz, pt] of p.leaves || []) { const l = { x: x * k, y: H - hy, a, c, s: sz, petal: !!pt, air: false, p: 0, va: 0 }; settled.push(l); leafH[gIdx(l.x)] = Math.min(MAXL, leafH[gIdx(l.x)] + (pt ? .35 : .8)); }
+  } catch (e) {}
+}
+function clearPiles() { ground.fill(0); leafH.fill(0); water = 0; wave.fill(0); wvel.fill(0); settled = []; for (const L of ledges.values()) L.h.fill(0); savePiles(); }
+addEventListener('beforeunload', savePiles);
+addEventListener('resize', () => { sizeAll(); scanLedges(); });
+sizeAll(); loadPiles(); scanLedges();
+function ambLoop(now) {
+  requestAnimationFrame(ambLoop);
+  if (document.hidden) return;
+  const fxOn = AMB.fx, skyOn = AMB.sky;
+  sky.style.display = skyOn ? '' : 'none'; wx.style.display = rainc.style.display = fxOn ? '' : 'none';
+  if (skyOn && (skyDirty || now - skyAt > (warp ? 50 : 125))) { drawSky(now); if (warp && performance.now() - warp.t0 > 24000) { warp = null; ambUi(); } }
+  // rain needs every frame of the screen to look smooth (fast drops jump otherwise); the rest is fine at an even ~30
+  const gap = drops.length || bits.length || rockets.length ? 1000 / 70 : 1000 / 34;
+  if (fxOn && now - wxAt >= gap - 2) { wxAt = now; step(now); drawWx(now); }
+}
+requestAnimationFrame(ambLoop);
+
+// ---------- the settings card ----------
+const WEATHERS = ['auto', 'snow', 'rain', 'leaves', 'petals', 'summer', 'none'];
+function ambUi() {
+  const box = $('themeList'); if (!box) return;
+  const sig = AMB.theme + LANG;
+  if (box.dataset.sig !== sig) {
+    box.dataset.sig = sig; box.textContent = '';
+    for (const k of ['auto', ...Object.keys(THEMES)]) {
+      const b = el('button', 'thm' + (AMB.theme === k ? ' on' : '')); b.type = 'button';
+      const sw = el('i'); if (k === 'auto') sw.style.background = 'conic-gradient(rgb(170,218,255) 0 25%, rgb(255,150,196) 0 50%, rgb(140,215,100) 0 75%, rgb(255,176,72) 0)';
+      else { const t = THEMES[k]; sw.style.background = `linear-gradient(135deg, rgb(${t.g1}), rgb(${t.vio}))`; }
+      b.append(sw, el('span', '', t('th.' + k))); b.onclick = () => { AMB.theme = k; saveAmb(); applyTheme(); ambUi(); }; box.append(b);
+    }
+  }
+  const ws = $('weatherSel'), wsig = AMB.weather + LANG;
+  if (ws.dataset.sig !== wsig) { ws.dataset.sig = wsig; ws.textContent = ''; for (const w of WEATHERS) { const b = el('button', 'pk' + (AMB.weather === w ? ' on' : ''), t('w.' + w)); b.type = 'button'; b.onclick = () => { AMB.weather = w; saveAmb(); WANT = wantNow(); ambUi(); }; ws.append(b); } }
+  document.querySelectorAll('[data-amb]').forEach((i) => { i.checked = !!AMB[i.dataset.amb]; });
+  $('ambMore').classList.toggle('off', !AMB.fx);
+  const ra = $('ambAmount'); if (document.activeElement !== ra) ra.value = AMB.amount; $('ambAmountV').textContent = AMB.amount + '%';
+  const s = sunAt(Date.now()), st = sunTimes(Date.now()), hm = (t) => t ? new Date(t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) : '–';
+  $('ambNow').textContent = t('amb.now', { tz: PLACE.tz, phase: t('ph.' + phaseOf(s)), up: hm(st.up), down: hm(st.down) });
+  $('ambDay').disabled = !!warp || !AMB.sky;
+}
+document.querySelectorAll('[data-amb]').forEach((i) => { i.onchange = () => { AMB[i.dataset.amb] = i.checked; saveAmb(); WANT = wantNow(); if (!AMB.pile && i.dataset.amb === 'pile') clearPiles(); skyDirty = true; ambUi(); }; });
+$('ambAmount').oninput = () => { AMB.amount = +$('ambAmount').value; $('ambAmountV').textContent = AMB.amount + '%'; saveAmb(); WANT = wantNow(); };
+$('ambClear').onclick = () => clearPiles();
+$('ambDay').onclick = () => { const d = new Date(); d.setHours(0, 0, 0, 0); warp = { from: +d, t0: performance.now() }; ambUi(); };
+setInterval(() => { if ($('p-settings').classList.contains('on')) ambUi(); }, 30000);
+// the season can change while the window is open (and the auto theme with it)
+setInterval(() => { if (AMB.theme === 'auto' && document.documentElement.dataset.theme !== themeKey()) applyTheme(); }, 600000);
+ambUi();
+window.ambUi = ambUi;
+})();
 </script>
 <div class="updscr" id="updScr" hidden>
   <div class="ubox">
