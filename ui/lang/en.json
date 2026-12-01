@@ -375,5 +375,7 @@
 "perf.glowHint": "Coloured glows on the background and the counters.",
 "perf.tilt": "Card effect on pictures",
 "perf.tiltHint": "Reward pictures tilt after the pointer like Steam cards.",
-"f.gamesAllHint": "Orbek does quests of every game. Click games below to do only those."
+"f.gamesAllHint": "Orbek does quests of every game. Click games below to do only those.",
+"set.questBar": "Orbek's popup instead of Discord's quest bar",
+"set.questBarHint": "Discord's quest bar above your activity goes away; when rewards wait to be claimed, Orbek's popup shows up in the top right corner of Discord."
 }

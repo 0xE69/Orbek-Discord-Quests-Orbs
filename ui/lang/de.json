@@ -375,5 +375,7 @@
 "perf.glowHint": "Farbige Leuchteffekte auf dem Hintergrund und den Zählern.",
 "perf.tilt": "Karteneffekt auf Bildern",
 "perf.tiltHint": "Belohnungsbilder neigen sich wie Steam-Karten zum Zeiger.",
-"f.gamesAllHint": "Orbek erledigt Quests aller Spiele. Klicke unten Spiele an, um nur diese zu machen."
+"f.gamesAllHint": "Orbek erledigt Quests aller Spiele. Klicke unten Spiele an, um nur diese zu machen.",
+"set.questBar": "Orbeks Popup statt Discords Quest-Leiste",
+"set.questBarHint": "Discords Quest-Leiste über deiner Aktivität verschwindet; warten Belohnungen, erscheint oben rechts in Discord Orbeks Popup."
 }

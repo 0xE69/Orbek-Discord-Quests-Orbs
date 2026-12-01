@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.10";
+const PLUGIN_VERSION = "0.4.11";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -251,6 +251,7 @@ let refreshMs = 10 * 60_000; // co ile czytać listę zadań od nowa (Orbek to u
 let claimQueue: string[] = [], claimTotal = 0, claimCur = "", claimFindT: any = null;
 let claimAll: string[] = [], claimSkipped = new Set<string>(); // the whole session, for the window
 let autoClick = true; // kliknij „Odbierz nagrodę” samo (captchę, jeśli Discord ją pokaże, rozwiązuje człowiek)
+let barSwap = true; // Discord's quest bar above the activity: hidden, and Orbek's own popup shows rewards to claim
 let fastClose = true; // okno nagrody zamyka się od razu, a na końcu wyskakuje podsumowanie pluginu
 const clicked = new Set<string>();
 const HL = "orbek-claim-hl";
@@ -293,6 +294,19 @@ function claimCss() {
 #orbek-sum .os-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: #77749a; font-size: 12px; font-weight: 700; }
 #orbek-sum .os-ok { background: linear-gradient(135deg, #5865f2, #a35bff); padding: 9px 22px; }
 @keyframes orbekPulse { 50% { box-shadow: 0 0 0 10px rgba(150,120,255,.12), 0 0 60px rgba(150,120,255,.6); } }
+html.orbek-nobar [class*="panels"] > div:has([class*="questProgressWrapper"]) { display: none !important; }
+#orbek-toast { position: fixed; top: 58px; right: 18px; z-index: 998; display: flex; gap: 12px; width: 330px; padding: 14px 14px 12px; border-radius: 16px; color: #eef0ff; font-family: var(--font-primary, sans-serif); background: linear-gradient(160deg, rgba(36,31,66,.97), rgba(20,19,31,.97)); border: 1px solid rgba(169,139,255,.45); box-shadow: 0 18px 50px -14px rgba(0,0,0,.75), 0 0 40px -14px rgba(140,100,255,.7); animation: otIn .4s cubic-bezier(.2,1.3,.4,1); }
+#orbek-toast.out { animation: otOut .2s ease forwards; }
+@keyframes otIn { from { transform: translateX(30px) scale(.96); opacity: 0; } } @keyframes otOut { to { transform: translateX(30px); opacity: 0; } }
+#orbek-toast .ot-ic { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; display: grid; place-items: center; font-size: 22px; background: linear-gradient(135deg, #ffd45c, #ff9f2e); box-shadow: 0 0 0 0 rgba(255,190,60,.6); animation: otPulse 1.8s ease-in-out infinite; }
+@keyframes otPulse { 50% { box-shadow: 0 0 0 7px rgba(255,190,60,0); } }
+#orbek-toast .ot-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+#orbek-toast .ot-tx > b { font-size: 14.5px; font-weight: 800; color: #fff; } #orbek-toast .ot-tx > span { font-size: 12.5px; color: #b9b6d8; } #orbek-toast .ot-tx > span b { color: #d8c9ff; }
+#orbek-toast .ot-pics { display: flex; margin: 6px 0 4px; } #orbek-toast .ot-pics i { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; margin-left: -6px; background: #24223a; box-shadow: 0 0 0 2px #1b1a2b; font-style: normal; font-size: 15px; } #orbek-toast .ot-pics i:first-child { margin-left: 0; } #orbek-toast .ot-pics img { width: 100%; height: 100%; object-fit: cover; }
+#orbek-toast .ot-btns { display: flex; gap: 7px; margin-top: 4px; }
+#orbek-toast .ot-btns button { all: unset; cursor: pointer; padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #e6e1ff; background: rgba(255,255,255,.08); } #orbek-toast .ot-btns button:hover { background: rgba(255,255,255,.16); }
+#orbek-toast .ot-btns .ot-go { color: #fff; background: linear-gradient(135deg, #6c5cff, #b06bff); } #orbek-toast .ot-btns .ot-go:hover { filter: brightness(1.12); }
+#orbek-toast .ot-x { all: unset; cursor: pointer; align-self: flex-start; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; color: #8f8ab5; } #orbek-toast .ot-x:hover { background: rgba(255,255,255,.1); color: #fff; }
 #orbek-claim { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; pointer-events: none; background: radial-gradient(ellipse at center, rgba(6,6,14,.45), rgba(6,6,14,.15) 70%); animation: osIn .2s ease; font-family: var(--font-primary, sans-serif); }
 #orbek-claim .oc-card { pointer-events: auto; width: min(460px, 92vw); max-height: 78vh; display: flex; flex-direction: column; border-radius: 20px; padding: 20px 20px 14px; color: #eef0ff; background: linear-gradient(180deg, rgba(31,28,56,.97), rgba(20,19,31,.97)); border: 1px solid rgba(169,139,255,.35); box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04) inset, 0 0 60px -20px rgba(140,100,255,.6); animation: osPop .35s cubic-bezier(.2,1.4,.4,1); }
 #orbek-claim .oc-head { display: flex; align-items: center; gap: 14px; }
@@ -570,6 +584,33 @@ async function rewardSummary(got: Got[]) {
     });
     document.addEventListener("keydown", key, true);
     document.body.append(box);
+}
+
+// ---------- Orbek's own popup: rewards waiting to be claimed (instead of Discord's quest bar) ----------
+let toastSeen = ""; // the rewards the popup was put away for ("Later"): it comes back when there are new ones
+function claimToast() {
+    const old = document.getElementById("orbek-toast");
+    const now = Date.now();
+    const list = [...known.values()].filter(q => q.completedAt && !q.claimedAt && !(q.expiresAt && q.expiresAt <= now));
+    const sig = list.map(q => q.id).sort().join(",");
+    if (!barSwap || !list.length || claimTotal || document.getElementById("orbek-sum") || sig === toastSeen) { old?.remove(); return; }
+    if (old && old.dataset.sig === sig) return;
+    claimCss();
+    const box = old ?? document.createElement("div");
+    box.id = "orbek-toast"; box.dataset.sig = sig;
+    const orbs = list.reduce((a, q) => a + q.rewards.reduce((b, r) => b + (r.orbs || 0), 0), 0);
+    const pics = list.slice(0, 4).map(q => { const img = q.rewards.find(r => r.img)?.img || q.icon; return `<i title="${esc(q.name)}">${img ? `<img src="${esc(img)}" alt="">` : "🎁"}</i>`; }).join("");
+    box.innerHTML = `<div class="ot-ic">🎁</div>
+      <div class="ot-tx"><b>${list.length} ${plural(list.length, "nagroda czeka", "nagrody czekają", "nagród czeka")} na odebranie</b>
+        <span>${list.slice(0, 2).map(q => esc(q.name)).join(" · ")}${list.length > 2 ? ` i ${list.length - 2} więcej` : ""}${orbs ? ` · <b>+${orbs} ${plural(orbs, "Orb", "Orby", "Orbów")}</b>` : ""}</span>
+        <div class="ot-pics">${pics}</div>
+        <div class="ot-btns"><button class="ot-go">Odbierz wszystko</button><button class="ot-later">Później</button></div></div>
+      <button class="ot-x" title="Zamknij">✕</button>`;
+    const later = () => { toastSeen = sig; box.classList.add("out"); setTimeout(() => box.remove(), 200); };
+    box.querySelector(".ot-go")!.addEventListener("click", () => { box.remove(); claimStart(list.map(q => q.id)); });
+    box.querySelector(".ot-later")!.addEventListener("click", later);
+    box.querySelector(".ot-x")!.addEventListener("click", later);
+    if (!old) document.body.appendChild(box);
 }
 
 function claimStart(ids: string[]) {
@@ -871,9 +912,12 @@ async function tick() {
             if (Number(res.refresh) >= 1) refreshMs = Number(res.refresh) * 60_000;
             autoClick = res.autoClick !== false;
             fastClose = res.fastClose !== false;
+            barSwap = res.questBar !== false;
+            document.documentElement.classList.toggle("orbek-nobar", barSwap);
             maxParallel = Math.max(0, Number(res.parallel ?? 1));
             if (!autoAllowed && (runs.size || queue.length)) stopAll();
             for (const c of res.cmds ?? []) await doCmd(c);
+            claimToast();
         } else if (Date.now() - lastOk > 30_000 && (runs.size || queue.length)) {
             stopAll(); // Orbek zniknął – nic nie robimy na ślepo
         }
@@ -894,8 +938,20 @@ export default definePlugin({
         "Otwórz Orbka": () => { Native.openOrbek(); }
     },
 
+    // Discord's quest bar in the account panel (above the activity) renders nothing while Orbek's popup
+    // stands in for it (the same place Questify patches)
+    patches: [{
+        find: 'collapsed-with-rewards":"collapsed-without-rewards',
+        replacement: {
+            match: /(?<=function\(\)\{)(let (\i)=\(0,\i\.\i\)\(\),\i=\(0,\i\.\i\)\(.{0,55}?\);)(?=switch\(\2\.type\)\{case (\i\.\i\.QUEST):)/,
+            replace: "$1if($2?.type===$3&&$self.hideBar())return null;"
+        }
+    }],
+    hideBar: () => barSwap,
+
     start() {
         alive = true;
+        claimCss();
         FluxDispatcher.subscribe("QUESTS_CLAIM_REWARD_SUCCESS", onClaimed);
         FluxDispatcher.subscribe("QUESTS_CLAIM_REWARD_FAILURE", onClaimFail);
         timer = setTimeout(tick, 3000);
@@ -906,6 +962,8 @@ export default definePlugin({
         FluxDispatcher.unsubscribe("QUESTS_CLAIM_REWARD_SUCCESS", onClaimed);
         FluxDispatcher.unsubscribe("QUESTS_CLAIM_REWARD_FAILURE", onClaimFail);
         claimEnd();
+        document.getElementById("orbek-toast")?.remove();
+        document.documentElement.classList.remove("orbek-nobar");
         if (timer) clearTimeout(timer);
         stopAll();
     }

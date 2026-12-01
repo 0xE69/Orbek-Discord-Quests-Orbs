@@ -375,5 +375,7 @@
 "perf.glowHint": "Brilhos coloridos no fundo e nos contadores.",
 "perf.tilt": "Efeito de carta nas imagens",
 "perf.tiltHint": "As imagens das recompensas se inclinam para o ponteiro como as cartas da Steam.",
-"f.gamesAllHint": "O Orbek faz missões de todos os jogos. Clique nos jogos abaixo para fazer só esses."
+"f.gamesAllHint": "O Orbek faz missões de todos os jogos. Clique nos jogos abaixo para fazer só esses.",
+"set.questBar": "A janela do Orbek no lugar da barra de missões do Discord",
+"set.questBarHint": "A barra de missões do Discord acima da sua atividade some; quando há recompensas para resgatar, a janela do Orbek aparece no canto superior direito do Discord."
 }

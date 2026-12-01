@@ -375,5 +375,7 @@
 "perf.glowHint": "背景とカウンターの色付きの光。",
 "perf.tilt": "画像のカード効果",
 "perf.tiltHint": "報酬の画像が Steam のカードのようにポインターに合わせて傾きます。",
-"f.gamesAllHint": "Orbek はすべてのゲームのクエストを行います。下のゲームをクリックすると、それだけを行います。"
+"f.gamesAllHint": "Orbek はすべてのゲームのクエストを行います。下のゲームをクリックすると、それだけを行います。",
+"set.questBar": "Discord のクエストバーの代わりに Orbek のポップアップ",
+"set.questBarHint": "アクティビティの上にある Discord のクエストバーが消え、受け取り待ちの報酬があると Discord の右上に Orbek のポップアップが出ます。"
 }

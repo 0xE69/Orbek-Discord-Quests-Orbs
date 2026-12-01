@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.35 (plugin 0.4.11)
+- Discord's quest bar above your activity ("Get to it! No progress yet") is gone; instead, when rewards wait to be claimed, Orbek's popup shows up in the top right corner of Discord – how many, which games, how many Orbs – with "Claim all" and "Later" (it comes back when new ones are ready). Settings → Claiming rewards → "Orbek's popup instead of Discord's quest bar" (on by default).
+
 ## 0.4.34 (plugin 0.4.10)
 - Claiming happens in a window in the middle of Discord instead of a bar at the top: the reward being claimed now with its picture, a progress bar, and every reward of the round with its state (claimed, now, waiting, skipped), with Skip and Stop. It lets clicks through around it and stays under Discord's own windows, so a captcha can be solved as before; at the end the summary takes its place.
 

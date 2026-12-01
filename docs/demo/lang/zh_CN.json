@@ -375,5 +375,7 @@
 "perf.glowHint": "背景和计数器上的彩色光晕。",
 "perf.tilt": "图片卡片效果",
 "perf.tiltHint": "奖励图片像 Steam 卡片一样随指针倾斜。",
-"f.gamesAllHint": "Orbek 会做所有游戏的任务。点击下方的游戏，就只做这些。"
+"f.gamesAllHint": "Orbek 会做所有游戏的任务。点击下方的游戏，就只做这些。",
+"set.questBar": "用 Orbek 弹窗代替 Discord 的任务栏",
+"set.questBarHint": "动态上方的 Discord 任务栏会消失；有待领取的奖励时，Discord 右上角会弹出 Orbek 的窗口。"
 }

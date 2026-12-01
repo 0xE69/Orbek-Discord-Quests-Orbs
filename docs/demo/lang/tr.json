@@ -375,5 +375,7 @@
 "perf.glowHint": "Arka planda ve sayaçlarda renkli parıltılar.",
 "perf.tilt": "Resimlerde kart efekti",
 "perf.tiltHint": "Ödül resimleri Steam kartları gibi imlece doğru eğilir.",
-"f.gamesAllHint": "Orbek tüm oyunların görevlerini yapar. Yalnızca bazılarını yapması için aşağıdan oyun seç."
+"f.gamesAllHint": "Orbek tüm oyunların görevlerini yapar. Yalnızca bazılarını yapması için aşağıdan oyun seç.",
+"set.questBar": "Discord'un görev çubuğu yerine Orbek penceresi",
+"set.questBarHint": "Etkinliğinin üstündeki Discord görev çubuğu kaybolur; alınacak ödüller olduğunda Discord'un sağ üst köşesinde Orbek penceresi çıkar."
 }

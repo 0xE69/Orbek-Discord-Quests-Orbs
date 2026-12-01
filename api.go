@@ -171,6 +171,8 @@ func (s *server) handleOp(r opReq) map[string]any {
 				e.set.ClickSelf = boolean(v)
 			case "fastClose":
 				e.set.FastClose = boolean(v)
+			case "questBar":
+				e.set.QuestBar = boolean(v)
 			case "ambient":
 				if x, ok := v.(string); ok && len(x) < 2000 {
 					e.set.Ambient = x

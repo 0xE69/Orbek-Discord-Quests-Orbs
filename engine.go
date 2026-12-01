@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.34"
+var version = "0.4.35"
 
 const appName = "Orbek"
 
@@ -51,6 +51,8 @@ type Settings struct {
 	ClickSelf   bool              `json:"clickSelf"` // claiming one by one: the plugin presses "Claim reward" (a captcha stays for the person)
 	ClickInit   bool              `json:"clickInit"`
 	FastClose   bool              `json:"fastClose"` // the reward window closes at once; a summary of everything comes at the end
+	QuestBar    bool              `json:"questBar"`  // Discord's quest bar above the activity is hidden; Orbek's popup shows rewards to claim
+	BarInit     bool              `json:"barInit"`
 	FastInit    bool              `json:"fastInit"`
 	VencordDir  string            `json:"vencordDir"`         // where the Vencord source is (for installing the plugin)
 	OrbTile     string            `json:"orbTile"`            // Discord's own Orbs pictures, as the plugin found them on Discord's quests page:
@@ -208,6 +210,9 @@ func newEngine(dir string) *Engine {
 	if !e.set.RpcInit {
 		e.set.RpcQuest, e.set.RpcOrbs, e.set.RpcToGet, e.set.RpcBtn, e.set.RpcInit = true, true, true, true, true
 	}
+	if !e.set.BarInit {
+		e.set.QuestBar, e.set.BarInit = true, true
+	}
 	if !e.set.FastInit {
 		e.set.FastClose, e.set.FastInit = true, true
 	}
@@ -315,7 +320,7 @@ func (e *Engine) onSync(s Sync) map[string]any {
 	if cmds == nil {
 		cmds = []Cmd{}
 	}
-	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
+	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
 }
 
 // desktopTask: done by the Discord app on the computer itself.
