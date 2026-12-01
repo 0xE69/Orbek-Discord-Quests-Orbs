@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.8";
+const PLUGIN_VERSION = "0.4.9";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -272,6 +272,10 @@ function claimCss() {
 #orbek-sum h2 { margin: 0; font-size: 20px; font-weight: 800; color: #fff; }
 #orbek-sum .os-head p { margin: 3px 0 0; color: #b9b6d8; font-size: 14px; }
 #orbek-sum .os-head p b { color: #d8c9ff; }
+#orbek-sum .os-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+#orbek-sum .os-chip { padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #e6e1ff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); }
+#orbek-sum .os-chip.orb { color: #fff; background: linear-gradient(135deg, #6c5cff, #b06bff); border-color: transparent; box-shadow: 0 6px 16px -8px rgba(140,100,255,.9); }
+#orbek-sum .os-kind { font-style: normal; font-weight: 600; font-size: 11px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; color: #c9c2ff; background: rgba(140,120,255,.16); vertical-align: 1px; }
 #orbek-sum .os-list { overflow: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
 #orbek-sum .os-row { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); animation: osRow .35s ease backwards; }
 @keyframes osRow { from { opacity: 0; transform: translateY(6px); } }
@@ -421,8 +425,8 @@ function claimEnd(done = false) {
     if (done && claimTotal) say("claimAllDone");
     claimQueue = []; claimCur = ""; claimTotal = 0;
     claimBar(null);
-    if (claimGot.length && fastClose) setTimeout(() => rewardSummary(claimGot.splice(0)), 300);
-    claimGot = [];
+    const got = claimGot; claimGot = []; // taken now: the list is emptied right below (it used to empty before the summary read it)
+    if (got.length && fastClose) setTimeout(() => rewardSummary(got), 300);
 }
 
 // ---------- podsumowanie po odebraniu wszystkich nagród ----------
@@ -454,21 +458,41 @@ function copyText(t: string) {
     try { navigator.clipboard.writeText(t); } catch { }
 }
 
+// claims made by hand in Discord (not through Orbek's "Claim all"): its window is closed at once, so they are
+// gathered for a moment and shown in the same summary
+let soloGot: Got[] = [], soloT: any = 0;
+const KIND: Record<number, string> = { 1: "Kod", 2: "Przedmiot w grze", 3: "Kosmetyk Discorda", 4: "Orby", 5: "Nitro" };
+const plural = (n: number, one: string, few: string, many: string) => n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;
+
 async function rewardSummary(got: Got[]) {
     document.getElementById("orbek-sum")?.remove();
     const items: { q: Quest; r: any; code: string; }[] = [];
-    let orbs = 0;
+    let gotOrbs = 0;
     for (const g of got) {
         const q = known.get(g.id);
         if (!q) continue;
         for (const r of q.rewards.length ? q.rewards : [{ type: 0, name: "", orbs: 0, img: "" }]) {
             let code = "";
             if (r.type === 1) code = g.code || await rewardCode(g.id); // 1 = a code to redeem
-            orbs += r.orbs || 0;
+            gotOrbs += r.orbs || 0;
             items.push({ q, r, code });
         }
     }
     if (!items.length) return;
+    // the Orbs now, after the claim (Discord counts them in a moment: asked once more if they look unchanged)
+    let total = -1;
+    for (let i = 0; i < 3 && gotOrbs; i++) {
+        try { const res = await RestAPI.get({ url: "/users/@me/virtual-currency/balance" }); if (typeof res?.body?.balance === "number") total = res.body.balance; } catch { }
+        if (total > (orbs ?? -1)) break;
+        await sleep(1200);
+    }
+    if (total >= 0) orbs = total;
+    const kinds: Record<string, number> = {};
+    for (const { r } of items) if (!r.orbs) { const k = KIND[r.type] ?? "Nagroda"; kinds[k] = (kinds[k] ?? 0) + 1; }
+    const chips = [
+        gotOrbs ? `<span class="os-chip orb">+${gotOrbs} ${plural(gotOrbs, "Orb", "Orby", "Orbów")}</span>` : "",
+        ...Object.entries(kinds).map(([k, n]) => `<span class="os-chip">${n}× ${esc(k)}</span>`)
+    ].join("");
     claimCss();
     const box = document.createElement("div");
     box.id = "orbek-sum";
@@ -476,7 +500,7 @@ async function rewardSummary(got: Got[]) {
         <div class="os-row" style="animation-delay:${i * 70}ms">
           <div class="os-img">${r.img || q.icon ? `<img src="${esc(r.img || q.icon)}" alt="">` : "🎁"}</div>
           <div class="os-txt">
-            <b>${r.orbs ? `+${r.orbs} Orbów` : esc(r.name || "Nagroda")}</b>
+            <b>${r.orbs ? `+${r.orbs} ${plural(r.orbs, "Orb", "Orby", "Orbów")}` : esc(r.name || "Nagroda")} <i class="os-kind">${esc(KIND[r.type] ?? "Nagroda")}</i></b>
             <span>${esc(q.name)}${r.orbs && r.name && !/orb/i.test(r.name) ? " · " + esc(r.name) : ""}</span>
             ${r.type === 1 ? (code
                 ? `<div class="os-code"><code>${esc(code)}</code><button data-code="${esc(code)}">Kopiuj</button></div>`
@@ -486,7 +510,8 @@ async function rewardSummary(got: Got[]) {
     box.innerHTML = `
       <div class="os-card">
         <div class="os-head"><div class="os-burst">🎉</div><div><h2>Odebrano ${got.length} ${got.length === 1 ? "nagrodę" : got.length < 5 ? "nagrody" : "nagród"}</h2>
-          <p>${orbs ? `Razem <b>+${orbs} Orbów</b>` : "Wszystko odebrane"}</p></div></div>
+          <div class="os-chips">${chips}</div>
+          ${gotOrbs && total >= 0 ? `<p>Masz teraz <b>${total} ${plural(total, "Orb", "Orby", "Orbów")}</b> (było ${Math.max(0, total - gotOrbs)})</p>` : ""}</div></div>
         <div class="os-list">${rows}</div>
         <div class="os-foot"><span>Orbek</span><button class="os-ok">Super!</button></div>
       </div>`;
@@ -524,6 +549,10 @@ function onClaimed(e: any) {
     const id = String(e?.questId ?? "");
     const q = known.get(id);
     if (id && claimTotal && !claimGot.some(g => g.id === id)) claimGot.push({ id, code: findCode(e) }); // for the summary at the end
+    else if (id && !claimTotal && fastClose && !soloGot.some(g => g.id === id)) { // claimed by hand: a summary shortly after
+        soloGot.push({ id, code: findCode(e) });
+        clearTimeout(soloT); soloT = setTimeout(() => { const got = soloGot; soloGot = []; rewardSummary(got); }, 1500);
+    }
     if (q) { known.set(id, { ...q, claimedAt: Date.now() }); say("claimed", q); }
     claimQueue = claimQueue.filter(x => x !== id);
     if (fastClose) { // the reward window: closed as soon as it shows up (looked for every 100 ms for 4 s), then the next reward

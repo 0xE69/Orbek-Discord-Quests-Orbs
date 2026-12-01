@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.33 (plugin 0.4.9)
+- The summary after claiming shows up again: it was emptied a moment before it opened. It now also appears after rewards you claim yourself in Discord (their window closes at once), gathered into one summary.
+- The summary says what came in: "+N Orbs" and how many codes, Discord cosmetics, in-game items or Nitro, each reward with its kind, codes with "Copy" – and how many Orbs you have now (and had before).
+- The snow lying on a card moves with the card at once – opening and closing the settings sections no longer leaves it hanging in the air.
+
 ## 0.4.32
 - Settings → Automatic → Games: the search and the list of games are always there. Clicking a game makes the automatic do only the games you pick; unpicking the last one (or clicking "All games") goes back to all of them.
 
