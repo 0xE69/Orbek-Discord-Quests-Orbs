@@ -380,5 +380,7 @@
 "set.questBarHint": "A barra de missões do Discord acima da sua atividade some; quando há recompensas para resgatar, a janela do Orbek aparece no canto superior direito do Discord.",
 "sup.nav": "Apoiar",
 "sup.t": "Apoie o autor",
-"sup.d": "Este app é gratuito e feito por uma pessoa só, nas horas vagas. Se ele te poupa tempo, um café ajuda a mantê-lo vivo. Obrigado! ♥"
+"sup.d": "Este app é gratuito e feito por uma pessoa só, nas horas vagas. Se ele te poupa tempo, um café ajuda a mantê-lo vivo. Obrigado! ♥",
+"perf.cof": "Animação do café",
+"perf.cofHint": "O café sendo servido no banner Apoiar."
 }

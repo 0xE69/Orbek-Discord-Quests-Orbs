@@ -380,5 +380,7 @@
 "set.questBarHint": "La barra missioni di Discord sopra la tua attività sparisce; quando ci sono ricompense da riscattare, la finestra di Orbek compare in alto a destra in Discord.",
 "sup.nav": "Supporta",
 "sup.t": "Supporta l'autore",
-"sup.d": "Questa app è gratuita e la sviluppa una sola persona nel tempo libero. Se ti fa risparmiare tempo, un caffè aiuta a portarla avanti. Grazie! ♥"
+"sup.d": "Questa app è gratuita e la sviluppa una sola persona nel tempo libero. Se ti fa risparmiare tempo, un caffè aiuta a portarla avanti. Grazie! ♥",
+"perf.cof": "Animazione del caffè",
+"perf.cofHint": "Il caffè versato nel banner Supporta."
 }

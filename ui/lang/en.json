@@ -380,5 +380,7 @@
 "set.questBarHint": "Discord's quest bar above your activity goes away; when rewards wait to be claimed, Orbek's popup shows up in the top right corner of Discord.",
 "sup.nav": "Support",
 "sup.t": "Support the author",
-"sup.d": "This app is free and made by one person after hours. If it saves you time, a coffee helps keep it going. Thank you! ♥"
+"sup.d": "This app is free and made by one person after hours. If it saves you time, a coffee helps keep it going. Thank you! ♥",
+"perf.cof": "Coffee animation",
+"perf.cofHint": "The coffee being poured in the Support banner."
 }
