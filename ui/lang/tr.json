@@ -377,5 +377,8 @@
 "perf.tiltHint": "Ödül resimleri Steam kartları gibi imlece doğru eğilir.",
 "f.gamesAllHint": "Orbek tüm oyunların görevlerini yapar. Yalnızca bazılarını yapması için aşağıdan oyun seç.",
 "set.questBar": "Discord'un görev çubuğu yerine Orbek penceresi",
-"set.questBarHint": "Etkinliğinin üstündeki Discord görev çubuğu kaybolur; alınacak ödüller olduğunda Discord'un sağ üst köşesinde Orbek penceresi çıkar."
+"set.questBarHint": "Etkinliğinin üstündeki Discord görev çubuğu kaybolur; alınacak ödüller olduğunda Discord'un sağ üst köşesinde Orbek penceresi çıkar.",
+"sup.nav": "Destekle",
+"sup.t": "Geliştiriciyi destekle",
+"sup.d": "Bu uygulama ücretsiz ve tek bir kişi tarafından boş zamanlarında yapılıyor. Sana zaman kazandırıyorsa, bir kahve geliştirmeye devam etmesine yardımcı olur. Teşekkürler! ♥"
 }

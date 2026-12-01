@@ -377,5 +377,8 @@
 "perf.tiltHint": "奖励图片像 Steam 卡片一样随指针倾斜。",
 "f.gamesAllHint": "Orbek 会做所有游戏的任务。点击下方的游戏，就只做这些。",
 "set.questBar": "用 Orbek 弹窗代替 Discord 的任务栏",
-"set.questBarHint": "动态上方的 Discord 任务栏会消失；有待领取的奖励时，Discord 右上角会弹出 Orbek 的窗口。"
+"set.questBarHint": "动态上方的 Discord 任务栏会消失；有待领取的奖励时，Discord 右上角会弹出 Orbek 的窗口。",
+"sup.nav": "支持",
+"sup.t": "支持作者",
+"sup.d": "这个应用是免费的，由一个人利用业余时间开发。如果它为你节省了时间，请我喝杯咖啡就能帮助它继续发展。谢谢！♥"
 }

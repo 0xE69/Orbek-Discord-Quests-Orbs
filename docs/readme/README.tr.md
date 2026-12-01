@@ -6,7 +6,8 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/releases/latest/download/Orbek.exe"><b>⬇ Windows için indir</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/Orbek-Discord-Quests-Orbs/"><b>🌐 Site</b></a> &nbsp;·&nbsp;
   <a href="../../CHANGELOG.md">Değişiklikler</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Hata bildir</a>
+  <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Hata bildir</a> &nbsp;·&nbsp;
+  <a href="#support">☕ Destekle</a>
 </p>
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -56,6 +57,16 @@ Go 1.24 veya daha yeni:
 ```
 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
 ```
+
+<h2 id="support">☕ Geliştiriciyi destekle</h2>
+
+Bu uygulama ücretsiz ve tek bir kişi tarafından boş zamanlarında yapılıyor. Sana zaman kazandırıyorsa, bir kahve geliştirmeye devam etmesine yardımcı olur. Teşekkürler! ♥
+
+<p align="center">
+  <a href="https://buycoffee.to/yasai"><img src="https://buycoffee.to/btn/buycoffeeto-btn-primary.svg" alt="buycoffee.to" height="40"></a>&nbsp;
+  <a href="https://ko-fi.com/E1E411UW1V"><img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png" alt="Ko-fi" height="40"></a>&nbsp;
+  <a href="https://buymeacoffee.com/qvhowcvxc3"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+</p>
 
 ## Sorumluluk reddi
 

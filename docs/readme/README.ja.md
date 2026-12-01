@@ -6,7 +6,8 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/releases/latest/download/Orbek.exe"><b>⬇ Windows版をダウンロード</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/Orbek-Discord-Quests-Orbs/"><b>🌐 ウェブサイト</b></a> &nbsp;·&nbsp;
   <a href="../../CHANGELOG.md">変更履歴</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">バグを報告</a>
+  <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">バグを報告</a> &nbsp;·&nbsp;
+  <a href="#support">☕ 支援する</a>
 </p>
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -56,6 +57,16 @@ Go 1.24以降：
 ```
 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
 ```
+
+<h2 id="support">☕ 作者を支援</h2>
+
+このアプリは無料で、ひとりが空き時間に作っています。役に立ったら、コーヒー1杯が開発を続ける力になります。ありがとう！♥
+
+<p align="center">
+  <a href="https://buycoffee.to/yasai"><img src="https://buycoffee.to/btn/buycoffeeto-btn-primary.svg" alt="buycoffee.to" height="40"></a>&nbsp;
+  <a href="https://ko-fi.com/E1E411UW1V"><img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png" alt="Ko-fi" height="40"></a>&nbsp;
+  <a href="https://buymeacoffee.com/qvhowcvxc3"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+</p>
 
 ## 免責事項
 

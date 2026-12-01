@@ -377,5 +377,8 @@
 "perf.tiltHint": "Las imágenes de las recompensas se inclinan hacia el puntero como las cartas de Steam.",
 "f.gamesAllHint": "Orbek hace misiones de todos los juegos. Haz clic en juegos abajo para hacer solo esos.",
 "set.questBar": "La ventana de Orbek en lugar de la barra de misiones de Discord",
-"set.questBarHint": "La barra de misiones de Discord sobre tu actividad desaparece; cuando hay recompensas por reclamar, la ventana de Orbek aparece arriba a la derecha de Discord."
+"set.questBarHint": "La barra de misiones de Discord sobre tu actividad desaparece; cuando hay recompensas por reclamar, la ventana de Orbek aparece arriba a la derecha de Discord.",
+"sup.nav": "Apoyar",
+"sup.t": "Apoya al autor",
+"sup.d": "Esta app es gratis y la hace una sola persona en su tiempo libre. Si te ahorra tiempo, un café ayuda a seguir desarrollándola. ¡Gracias! ♥"
 }

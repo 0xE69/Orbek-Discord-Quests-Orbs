@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.36 (plugin 0.4.11)
+- Support the author: a ☕ Support button in the sidebar and a banner at the top of Settings with buycoffee.to, Ko-fi and Buy Me a Coffee – the link opens in your own browser. The same section is on the website and in the README, and GitHub shows a Sponsor button.
+
 ## 0.4.35 (plugin 0.4.11)
 - Discord's quest bar above your activity ("Get to it! No progress yet") is gone; instead, when rewards wait to be claimed, Orbek's popup shows up in the top right corner of Discord – how many, which games, how many Orbs – with "Claim all" and "Later" (it comes back when new ones are ready). Settings → Claiming rewards → "Orbek's popup instead of Discord's quest bar" (on by default).
 

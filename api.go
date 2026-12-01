@@ -242,6 +242,12 @@ func (s *server) handleOp(r opReq) map[string]any {
 		go s.showMini()
 	case "quit":
 		go e.quitApp()
+	case "openLink": // a donation page from the Support banner
+		if u, ok := supportLinks[r.ID]; ok {
+			go openURL(u)
+			return map[string]any{"ok": true, "opened": true}
+		}
+		return map[string]any{"ok": false}
 	case "dataOpen":
 		openFolder(e.dir)
 	case "dataPick": // the system folder picker; the program's own folder is made inside the one picked

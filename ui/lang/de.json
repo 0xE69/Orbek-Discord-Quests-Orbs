@@ -377,5 +377,8 @@
 "perf.tiltHint": "Belohnungsbilder neigen sich wie Steam-Karten zum Zeiger.",
 "f.gamesAllHint": "Orbek erledigt Quests aller Spiele. Klicke unten Spiele an, um nur diese zu machen.",
 "set.questBar": "Orbeks Popup statt Discords Quest-Leiste",
-"set.questBarHint": "Discords Quest-Leiste über deiner Aktivität verschwindet; warten Belohnungen, erscheint oben rechts in Discord Orbeks Popup."
+"set.questBarHint": "Discords Quest-Leiste über deiner Aktivität verschwindet; warten Belohnungen, erscheint oben rechts in Discord Orbeks Popup.",
+"sup.nav": "Unterstützen",
+"sup.t": "Unterstütze den Entwickler",
+"sup.d": "Diese App ist kostenlos und wird von einer Person in der Freizeit entwickelt. Wenn sie dir Zeit spart, hilft ein Kaffee, sie weiterzuentwickeln. Danke! ♥"
 }

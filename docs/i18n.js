@@ -75,7 +75,10 @@ const SITE = {
     "Updates",
     "Orbek updates itself from GitHub. When a newer plugin is out you will see an “Update plugin” bar."
    ]
-  ]
+  ],
+  "supN": "Support",
+  "supT": "Support the author",
+  "supD": "This app is free and made by one person after hours. If it saves you time, a coffee helps keep it going. Thank you! ♥"
  },
  "pl": {
   "title": "Orbek – zadania i Orby z Discorda w jednym oknie",
@@ -151,7 +154,10 @@ const SITE = {
     "Aktualizacje",
     "Orbek aktualizuje się sam z GitHuba. Gdy wyjdzie nowsza wersja pluginu, zobaczysz pasek „Zaktualizuj plugin”."
    ]
-  ]
+  ],
+  "supN": "Wesprzyj",
+  "supT": "Wesprzyj autora",
+  "supD": "Ta aplikacja jest darmowa i robię ją sam po godzinach. Jeśli oszczędza Ci czas, kawa pomaga ją dalej rozwijać. Dzięki! ♥"
  },
  "de": {
   "title": "Orbek – Discord-Quests und Orbs in einem Fenster",
@@ -227,7 +233,10 @@ const SITE = {
     "Updates",
     "Orbek aktualisiert sich selbst von GitHub. Gibt es ein neueres Plugin, erscheint die Leiste „Plugin aktualisieren“."
    ]
-  ]
+  ],
+  "supN": "Unterstützen",
+  "supT": "Unterstütze den Entwickler",
+  "supD": "Diese App ist kostenlos und wird von einer Person in der Freizeit entwickelt. Wenn sie dir Zeit spart, hilft ein Kaffee, sie weiterzuentwickeln. Danke! ♥"
  },
  "fr": {
   "title": "Orbek – quêtes et Orbs de Discord dans une seule fenêtre",
@@ -303,7 +312,10 @@ const SITE = {
     "Mises à jour",
     "Orbek se met à jour tout seul depuis GitHub. Quand un plugin plus récent sort, une barre « Mettre à jour le plugin » apparaît."
    ]
-  ]
+  ],
+  "supN": "Soutenir",
+  "supT": "Soutenir l'auteur",
+  "supD": "Cette appli est gratuite et faite par une seule personne sur son temps libre. Si elle vous fait gagner du temps, un café aide à la faire vivre. Merci ! ♥"
  },
  "es": {
   "title": "Orbek – misiones y Orbs de Discord en una sola ventana",
@@ -379,7 +391,10 @@ const SITE = {
     "Actualizaciones",
     "Orbek se actualiza solo desde GitHub. Cuando salga un plugin más nuevo verás la barra «Actualizar plugin»."
    ]
-  ]
+  ],
+  "supN": "Apoyar",
+  "supT": "Apoya al autor",
+  "supD": "Esta app es gratis y la hace una sola persona en su tiempo libre. Si te ahorra tiempo, un café ayuda a seguir desarrollándola. ¡Gracias! ♥"
  },
  "it": {
   "title": "Orbek – missioni e Orb di Discord in una sola finestra",
@@ -455,7 +470,10 @@ const SITE = {
     "Aggiornamenti",
     "Orbek si aggiorna da solo da GitHub. Quando esce un plugin più nuovo, compare la barra «Aggiorna plugin»."
    ]
-  ]
+  ],
+  "supN": "Supporta",
+  "supT": "Supporta l'autore",
+  "supD": "Questa app è gratuita e la sviluppa una sola persona nel tempo libero. Se ti fa risparmiare tempo, un caffè aiuta a portarla avanti. Grazie! ♥"
  },
  "pt_BR": {
   "title": "Orbek – missões e Orbs do Discord em uma janela",
@@ -531,7 +549,10 @@ const SITE = {
     "Atualizações",
     "O Orbek se atualiza sozinho pelo GitHub. Quando sair um plugin mais novo, aparece a barra “Atualizar plugin”."
    ]
-  ]
+  ],
+  "supN": "Apoiar",
+  "supT": "Apoie o autor",
+  "supD": "Este app é gratuito e feito por uma pessoa só, nas horas vagas. Se ele te poupa tempo, um café ajuda a mantê-lo vivo. Obrigado! ♥"
  },
  "ru": {
   "title": "Orbek – задания и Orbs из Discord в одном окне",
@@ -607,7 +628,10 @@ const SITE = {
     "Обновления",
     "Orbek обновляется сам с GitHub. Когда выйдет новый плагин, появится полоса «Обновить плагин»."
    ]
-  ]
+  ],
+  "supN": "Поддержать",
+  "supT": "Поддержать автора",
+  "supD": "Это приложение бесплатное, его в свободное время делает один человек. Если оно экономит вам время, чашка кофе помогает развивать его дальше. Спасибо! ♥"
  },
  "uk": {
   "title": "Orbek – завдання та Orbs із Discord в одному вікні",
@@ -683,7 +707,10 @@ const SITE = {
     "Оновлення",
     "Orbek оновлюється сам із GitHub. Коли вийде новіший плагін, з'явиться смуга «Оновити плагін»."
    ]
-  ]
+  ],
+  "supN": "Підтримати",
+  "supT": "Підтримати автора",
+  "supD": "Цей застосунок безкоштовний, його у вільний час робить одна людина. Якщо він заощаджує вам час, кава допомагає розвивати його далі. Дякую! ♥"
  },
  "tr": {
   "title": "Orbek – Discord görevleri ve Orbs tek pencerede",
@@ -759,7 +786,10 @@ const SITE = {
     "Güncellemeler",
     "Orbek kendini GitHub'dan günceller. Daha yeni bir eklenti çıktığında “Eklentiyi güncelle” çubuğu görünür."
    ]
-  ]
+  ],
+  "supN": "Destekle",
+  "supT": "Geliştiriciyi destekle",
+  "supD": "Bu uygulama ücretsiz ve tek bir kişi tarafından boş zamanlarında yapılıyor. Sana zaman kazandırıyorsa, bir kahve geliştirmeye devam etmesine yardımcı olur. Teşekkürler! ♥"
  },
  "ja": {
   "title": "Orbek – DiscordのクエストとOrbsをひとつのウィンドウで",
@@ -835,7 +865,10 @@ const SITE = {
     "アップデート",
     "OrbekはGitHubから自動で更新されます。新しいプラグインが出ると「プラグインを更新」のバーが表示されます。"
    ]
-  ]
+  ],
+  "supN": "支援する",
+  "supT": "作者を支援",
+  "supD": "このアプリは無料で、ひとりが空き時間に作っています。役に立ったら、コーヒー1杯が開発を続ける力になります。ありがとう！♥"
  },
  "zh_CN": {
   "title": "Orbek – 在一个窗口中查看 Discord 任务和 Orbs",
@@ -911,6 +944,9 @@ const SITE = {
     "更新",
     "Orbek 会从 GitHub 自动更新。有更新的插件时会出现“更新插件”提示条。"
    ]
-  ]
+  ],
+  "supN": "支持",
+  "supT": "支持作者",
+  "supD": "这个应用是免费的，由一个人利用业余时间开发。如果它为你节省了时间，请我喝杯咖啡就能帮助它继续发展。谢谢！♥"
  }
 };

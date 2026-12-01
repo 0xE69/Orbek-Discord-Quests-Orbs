@@ -377,5 +377,8 @@
 "perf.tiltHint": "Obrazki nagród przechylają się za kursorem jak karty ze Steama.",
 "f.gamesAllHint": "Orbek robi zadania ze wszystkich gier. Kliknij gry poniżej, żeby robił tylko wybrane.",
 "set.questBar": "Okienko Orbka zamiast paska zadań Discorda",
-"set.questBarHint": "Pasek zadań Discorda nad aktywnością znika; gdy nagrody czekają na odebranie, w prawym górnym rogu Discorda wyskakuje okienko Orbka."
+"set.questBarHint": "Pasek zadań Discorda nad aktywnością znika; gdy nagrody czekają na odebranie, w prawym górnym rogu Discorda wyskakuje okienko Orbka.",
+"sup.nav": "Wesprzyj",
+"sup.t": "Wesprzyj autora",
+"sup.d": "Ta aplikacja jest darmowa i robię ją sam po godzinach. Jeśli oszczędza Ci czas, kawa pomaga ją dalej rozwijać. Dzięki! ♥"
 }
