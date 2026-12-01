@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.34 (plugin 0.4.10)
+- Claiming happens in a window in the middle of Discord instead of a bar at the top: the reward being claimed now with its picture, a progress bar, and every reward of the round with its state (claimed, now, waiting, skipped), with Skip and Stop. It lets clicks through around it and stays under Discord's own windows, so a captcha can be solved as before; at the end the summary takes its place.
+
 ## 0.4.33 (plugin 0.4.9)
 - The summary after claiming shows up again: it was emptied a moment before it opened. It now also appears after rewards you claim yourself in Discord (their window closes at once), gathered into one summary.
 - The summary says what came in: "+N Orbs" and how many codes, Discord cosmetics, in-game items or Nitro, each reward with its kind, codes with "Copy" – and how many Orbs you have now (and had before).

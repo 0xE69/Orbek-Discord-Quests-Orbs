@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.9";
+const PLUGIN_VERSION = "0.4.10";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -249,6 +249,7 @@ function discordReload() {
 // „Odbierz 1/5”. Gdy klikniesz „Odbierz nagrodę” i Discord ją wyda, przechodzi do następnej.
 let refreshMs = 10 * 60_000; // co ile czytać listę zadań od nowa (Orbek to ustawia)
 let claimQueue: string[] = [], claimTotal = 0, claimCur = "", claimFindT: any = null;
+let claimAll: string[] = [], claimSkipped = new Set<string>(); // the whole session, for the window
 let autoClick = true; // kliknij „Odbierz nagrodę” samo (captchę, jeśli Discord ją pokaże, rozwiązuje człowiek)
 let fastClose = true; // okno nagrody zamyka się od razu, a na końcu wyskakuje podsumowanie pluginu
 const clicked = new Set<string>();
@@ -292,6 +293,30 @@ function claimCss() {
 #orbek-sum .os-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: #77749a; font-size: 12px; font-weight: 700; }
 #orbek-sum .os-ok { background: linear-gradient(135deg, #5865f2, #a35bff); padding: 9px 22px; }
 @keyframes orbekPulse { 50% { box-shadow: 0 0 0 10px rgba(150,120,255,.12), 0 0 60px rgba(150,120,255,.6); } }
+#orbek-claim { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; pointer-events: none; background: radial-gradient(ellipse at center, rgba(6,6,14,.45), rgba(6,6,14,.15) 70%); animation: osIn .2s ease; font-family: var(--font-primary, sans-serif); }
+#orbek-claim .oc-card { pointer-events: auto; width: min(460px, 92vw); max-height: 78vh; display: flex; flex-direction: column; border-radius: 20px; padding: 20px 20px 14px; color: #eef0ff; background: linear-gradient(180deg, rgba(31,28,56,.97), rgba(20,19,31,.97)); border: 1px solid rgba(169,139,255,.35); box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04) inset, 0 0 60px -20px rgba(140,100,255,.6); animation: osPop .35s cubic-bezier(.2,1.4,.4,1); }
+#orbek-claim .oc-head { display: flex; align-items: center; gap: 14px; }
+#orbek-claim .oc-ic { width: 52px; height: 52px; border-radius: 15px; flex-shrink: 0; display: grid; place-items: center; overflow: hidden; font-size: 26px; background: linear-gradient(135deg, #6c5cff, #b06bff); box-shadow: 0 10px 26px -8px rgba(140,100,255,.9); }
+#orbek-claim .oc-ic img { width: 100%; height: 100%; object-fit: cover; }
+#orbek-claim .oc-tt { flex: 1; min-width: 0; } #orbek-claim h2 { margin: 0; font-size: 19px; font-weight: 800; color: #fff; }
+#orbek-claim .oc-st { margin: 3px 0 0; color: #b9b6d8; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #orbek-claim .oc-st b { color: #e3d9ff; }
+#orbek-claim .oc-n { font-size: 20px; font-weight: 800; color: #d8c9ff; font-variant-numeric: tabular-nums; }
+#orbek-claim .oc-bar { height: 8px; border-radius: 99px; margin: 14px 0 12px; background: rgba(255,255,255,.07); overflow: hidden; }
+#orbek-claim .oc-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6c5cff, #b06bff, #ff7ad9); background-size: 200% 100%; animation: ocFlow 2s linear infinite; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes ocFlow { to { background-position: -200% 0; } }
+#orbek-claim .oc-list { display: flex; flex-direction: column; gap: 6px; overflow: auto; min-height: 0; padding-right: 2px; }
+#orbek-claim .oc-row { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); transition: background .3s, border-color .3s, opacity .3s; }
+#orbek-claim .oc-row.wait { opacity: .55; } #orbek-claim .oc-row.skip { opacity: .45; }
+#orbek-claim .oc-row.now { background: rgba(140,110,255,.14); border-color: rgba(169,139,255,.55); }
+#orbek-claim .oc-row.ok { background: rgba(60,200,120,.09); border-color: rgba(60,200,120,.3); }
+#orbek-claim .oc-img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; overflow: hidden; display: grid; place-items: center; background: rgba(0,0,0,.25); font-size: 18px; } #orbek-claim .oc-img img { width: 100%; height: 100%; object-fit: cover; }
+#orbek-claim .oc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; } #orbek-claim .oc-tx b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #orbek-claim .oc-tx span { font-size: 12px; color: #a9a6c8; }
+#orbek-claim .oc-s { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #8f8ab5; }
+#orbek-claim .oc-row.ok .oc-s { color: #fff; background: #3cc878; }
+#orbek-claim .oc-row.now .oc-s { border: 2.5px solid rgba(255,255,255,.2); border-top-color: #b79bff; animation: ocSpin .8s linear infinite; }
+@keyframes ocSpin { to { transform: rotate(360deg); } }
+#orbek-claim .oc-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; } #orbek-claim .oc-hint { flex: 1; color: #8f8ab5; font-size: 12px; }
+#orbek-claim .oc-foot button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #e6e1ff; background: rgba(255,255,255,.08); } #orbek-claim .oc-foot button:hover { background: rgba(255,255,255,.16); }
 #orbek-claim-bar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 16px; border-radius: 14px; color: #fff; font: 600 14px/1.3 var(--font-primary, sans-serif); background: linear-gradient(135deg, rgba(88,101,242,.95), rgba(163,91,255,.95)); box-shadow: 0 16px 40px -12px rgba(80,60,200,.8), inset 0 1px 0 rgba(255,255,255,.25); }
 #orbek-claim-bar b { font-weight: 800; } #orbek-claim-bar span.n { opacity: .8; font-weight: 600; }
 #orbek-claim-bar button { all: unset; cursor: pointer; padding: 6px 11px; border-radius: 9px; background: rgba(255,255,255,.16); font-weight: 700; font-size: 13px; }
@@ -299,21 +324,41 @@ function claimCss() {
     document.head.appendChild(st);
 }
 
+// the claiming window, in the middle of Discord: what is being claimed now, how far along, and every reward of
+// this round with its state. It lets clicks through around it and stays under Discord's own windows (a captcha
+// is solved there), and at the end it turns into the summary.
 function claimBar(text: string | null) {
-    let bar = document.getElementById("orbek-claim-bar");
-    if (text == null) { bar?.remove(); return; }
+    let win = document.getElementById("orbek-claim");
+    if (text == null) { win?.remove(); return; }
     claimCss();
-    if (!bar) {
-        bar = document.createElement("div");
-        bar.id = "orbek-claim-bar";
-        document.body.appendChild(bar);
+    if (!win) {
+        win = document.createElement("div");
+        win.id = "orbek-claim";
+        win.innerHTML = `<div class="oc-card"><div class="oc-head"><div class="oc-ic"></div><div class="oc-tt"><h2>Odbieram nagrody</h2><p class="oc-st"></p></div><b class="oc-n"></b></div>
+          <div class="oc-bar"><i></i></div><div class="oc-list"></div>
+          <div class="oc-foot"><span class="oc-hint"></span><button class="oc-skip">Pomiń</button><button class="oc-end">Zakończ</button></div></div>`;
+        win.querySelector(".oc-skip")!.addEventListener("click", () => claimNext(true));
+        win.querySelector(".oc-end")!.addEventListener("click", () => claimEnd());
+        document.body.appendChild(win);
     }
-    bar.innerHTML = "";
-    const t = document.createElement("div");
-    t.innerHTML = text;
-    const skip = document.createElement("button"); skip.textContent = "Pomiń"; skip.onclick = () => claimNext(true);
-    const end = document.createElement("button"); end.textContent = "Zakończ"; end.onclick = () => claimEnd();
-    bar.append(t, skip, end);
+    const q = known.get(claimCur);
+    const done = claimAll.filter(id => known.get(id)?.claimedAt || claimGot.some(g => g.id === id)).length;
+    const pic = q ? (q.rewards.find(r => r.img)?.img || q.icon) : "";
+    win.querySelector(".oc-ic")!.innerHTML = pic ? `<img src="${esc(pic)}" alt="">` : "🎁";
+    win.querySelector(".oc-st")!.innerHTML = text;
+    win.querySelector(".oc-n")!.textContent = `${done}/${claimTotal || claimAll.length}`;
+    (win.querySelector(".oc-bar i") as HTMLElement).style.width = `${Math.round(done / Math.max(1, claimAll.length) * 100)}%`;
+    win.querySelector(".oc-hint")!.textContent = autoClick ? "Captcha? Rozwiąż ją w Discordzie – Orbek poczeka." : "Enter albo klik „Odbierz nagrodę” = odbierz";
+    win.querySelector(".oc-list")!.innerHTML = claimAll.map(id => {
+        const x = known.get(id), got = !!(x?.claimedAt || claimGot.some(g => g.id === id));
+        const st = got ? "ok" : id === claimCur ? "now" : claimSkipped.has(id) ? "skip" : "wait";
+        const r = x?.rewards ?? [], orbs = r.reduce((a, b) => a + (b.orbs || 0), 0);
+        const what = orbs ? `+${orbs} ${plural(orbs, "Orb", "Orby", "Orbów")}` : (r[0]?.name || "Nagroda");
+        const img = r.find(z => z.img)?.img || x?.icon || "";
+        return `<div class="oc-row ${st}"><div class="oc-img">${img ? `<img src="${esc(img)}" alt="">` : "🎁"}</div>
+          <div class="oc-tx"><b>${esc(x?.name ?? "")}</b><span>${esc(what)}</span></div>
+          <i class="oc-s">${st === "ok" ? "✓" : st === "skip" ? "⤼" : st === "now" ? "" : "•"}</i></div>`;
+    }).join("");
 }
 
 function unhighlight() {
@@ -364,7 +409,7 @@ function claimShow() {
     unhighlight();
     const q = known.get(claimCur);
     const n = claimTotal - claimQueue.length;
-    claimBar(`🎁 Odbierz <b>${(q?.name ?? "nagrodę").replace(/</g, "&lt;")}</b> <span class="n">${n}/${claimTotal}${autoClick ? "" : " · Enter = odbierz"}</span>`);
+    claimBar(`Teraz: <b>${(q?.name ?? "nagroda").replace(/</g, "&lt;")}</b>`); void n;
     let tries = 0;
     const find = () => {
         const card = questCard(claimCur);
@@ -408,7 +453,7 @@ function showQuest(id: string) {
 }
 
 function claimNext(skip = false) {
-    if (skip && claimCur) say("claimSkip", known.get(claimCur));
+    if (skip && claimCur) { say("claimSkip", known.get(claimCur)); claimSkipped.add(claimCur); }
     claimCur = "";
     while (claimQueue.length) {
         const id = claimQueue.shift()!;
@@ -423,7 +468,7 @@ function claimEnd(done = false) {
     clearTimeout(claimFindT);
     unhighlight();
     if (done && claimTotal) say("claimAllDone");
-    claimQueue = []; claimCur = ""; claimTotal = 0;
+    claimQueue = []; claimCur = ""; claimTotal = 0; claimAll = [];
     claimBar(null);
     const got = claimGot; claimGot = []; // taken now: the list is emptied right below (it used to empty before the summary read it)
     if (got.length && fastClose) setTimeout(() => rewardSummary(got), 300);
@@ -530,7 +575,7 @@ async function rewardSummary(got: Got[]) {
 function claimStart(ids: string[]) {
     const list = ids.filter(id => { const q = known.get(id); return q && q.completedAt && !q.claimedAt; });
     if (!list.length) { say("claimNone"); return; }
-    claimQueue = list; claimTotal = list.length; clicked.clear();
+    claimQueue = list; claimTotal = list.length; clicked.clear(); claimAll = [...list]; claimSkipped = new Set();
     openQuests();
     setTimeout(() => claimNext(), 700);
 }
@@ -541,7 +586,7 @@ function onClaimFail(e: any) {
     const id = String(e?.questId ?? "");
     if (id && id === claimCur) {
         const q = known.get(id);
-        claimBar(`⚠️ <b>${(q?.name ?? "").replace(/</g, "&lt;")}</b> – nie wyszło, kliknij „Odbierz nagrodę” sam <span class="n">${claimTotal - claimQueue.length}/${claimTotal}</span>`);
+        claimBar(`⚠️ <b>${(q?.name ?? "").replace(/</g, "&lt;")}</b> – nie wyszło, kliknij „Odbierz nagrodę” sam`);
     }
 }
 
