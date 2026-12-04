@@ -16,8 +16,9 @@ import (
 // takes on average. Every 15 minutes: a random installation number (made here, tied to nothing), the
 // version and the average CPU and RAM since the last time. Switched off in the settings, nothing is sent.
 
-// statsURL is the statistics server (a Cloudflare Worker); "" = none yet.
-const statsURL = "https://orbek-stats.yasaiiek.workers.dev"
+// statsURL is the statistics server (a Cloudflare Worker); "" = none.
+// Hardened fork: no statistics are sent at all, whatever the setting says.
+const statsURL = ""
 
 func (e *Engine) statsID() string {
 	p := filepath.Join(e.dir, "stats-id")

@@ -1926,9 +1926,8 @@ function supBanner() {
   const row = c.querySelector('.supbtns');
   for (const s of SUP) {
     const b = document.createElement('a'); b.className = 'supb'; b.href = s.u; b.title = s.n; b.rel = 'noopener';
-    const im = new Image(); im.alt = s.n; im.referrerPolicy = 'no-referrer'; im.draggable = false;
-    im.onerror = () => { b.classList.add('txt'); b.style.background = s.bg; b.style.color = s.fg; b.textContent = '☕ ' + s.n; };
-    im.src = s.img; b.append(im);
+    // hardened fork: text buttons only, so opening Settings loads nothing from the donation sites' servers
+    b.classList.add('txt'); b.style.background = s.bg; b.style.color = s.fg; b.textContent = '☕ ' + s.n;
     b.onclick = (e) => { e.preventDefault(); supOpen(s); };
     row.append(b);
   }

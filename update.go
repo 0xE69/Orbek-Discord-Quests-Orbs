@@ -23,7 +23,11 @@ import (
 // Updates come from the releases of the program's own GitHub repository: every release carries the program
 // file and a small version.json with its version, size and SHA-256. A newer release is downloaded next to
 // the running file, checked against that SHA-256, swapped in, and the program restarts itself in the tray.
-const updateRepo = "Yasaiek/Orbek-Discord-Quests-Orbs"
+//
+// Hardened fork: updates come only from this fork's releases, which its own workflow builds from code
+// reviewed here, never straight from the original author's account (each version puts its plugin into
+// Discord, where it can reach the account).
+const updateRepo = "0xE69/Orbek-Discord-Quests-Orbs"
 
 // The updater takes its own copy of the program file from the release: GitHub counts every download of
 // an asset, and updates should not inflate the download count of Orbek.exe shown on the project site.

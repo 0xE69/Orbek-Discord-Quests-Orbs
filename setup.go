@@ -2,6 +2,8 @@ package main
 
 import (
 	"archive/zip"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -247,11 +249,19 @@ func (e *Engine) ensureNode() (string, error) {
 	}
 	name := "node-" + ver + "-win-x64"
 	zipPath := filepath.Join(toolsDir(e.dir), name+".zip")
+	want, err := nodeSHA256(ver, name+".zip")
+	if err != nil {
+		return "", fmt.Errorf("Node.js checksum: %w", err)
+	}
 	s.line("Node.js %s: downloading…", ver)
 	if err := download("https://nodejs.org/dist/"+ver+"/"+name+".zip", zipPath); err != nil {
 		return "", err
 	}
-	s.line("Node.js %s: unpacking…", ver)
+	if err := checkSHA256(zipPath, want); err != nil {
+		os.Remove(zipPath)
+		return "", fmt.Errorf("Node.js %s: %w", ver, err)
+	}
+	s.line("Node.js %s: checksum OK, unpacking…", ver)
 	os.RemoveAll(base)
 	if err := unzip(zipPath, base); err != nil {
 		return "", err
@@ -261,6 +271,47 @@ func (e *Engine) ensureNode() (string, error) {
 		return p, nil
 	}
 	return "", errors.New("node.exe missing in the download")
+}
+
+// nodeSHA256 reads the SHA-256 of one file of a Node.js release from the release's SHASUMS256.txt.
+func nodeSHA256(ver, file string) (string, error) {
+	res, err := setupGet("https://nodejs.org/dist/" + ver + "/SHASUMS256.txt")
+	if err != nil {
+		return "", err
+	}
+	defer res.Body.Close()
+	raw, err := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+	if err != nil {
+		return "", err
+	}
+	return findSum(string(raw), file)
+}
+
+// findSum picks a file's SHA-256 out of a "<sha256>  <file>" list.
+func findSum(list, file string) (string, error) {
+	for _, line := range strings.Split(list, "\n") {
+		if f := strings.Fields(line); len(f) == 2 && f[1] == file && len(f[0]) == 64 {
+			return strings.ToLower(f[0]), nil
+		}
+	}
+	return "", fmt.Errorf("%s is not in the checksum list", file)
+}
+
+// checkSHA256 fails unless the file's SHA-256 is want.
+func checkSHA256(p, want string) error {
+	f, err := os.Open(p)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	h := sha256.New()
+	if _, err := io.Copy(h, f); err != nil {
+		return err
+	}
+	if got := hex.EncodeToString(h.Sum(nil)); !strings.EqualFold(got, want) {
+		return fmt.Errorf("checksum mismatch: got %s, expected %s", got, want)
+	}
+	return nil
 }
 
 // ---- 2. Vencord source ----
@@ -446,16 +497,29 @@ func pnpmEntry(dir string) string {
 
 // ---- 5. into Discord ----
 
+// The Vencord installer is pinned to one release and its SHA-256, so a replaced or changed file is refused
+// instead of run. To move to a newer release, take its tag and the digest of VencordInstallerCli.exe from
+// https://api.github.com/repos/Vencord/Installer/releases/latest ("digest": "sha256:…").
+const (
+	vencordInstallerTag    = "v1.5.2"
+	vencordInstallerSHA256 = "cec1ec06df7a90604c8d89fc32cdd6b4aa5fc9e81890bfea14fbc2d03e071556"
+)
+
 func (e *Engine) injectVencord(vdir string) error {
 	s := &e.setup
 	if runtime.GOOS != "windows" {
 		return nil
 	}
 	cli := filepath.Join(vdir, "dist", "Installer", "VencordInstallerCli.exe")
-	s.line("Vencord Installer: downloading…")
-	if err := download("https://github.com/Vencord/Installer/releases/latest/download/VencordInstallerCli.exe", cli); err != nil {
+	s.line("Vencord Installer %s: downloading…", vencordInstallerTag)
+	if err := download("https://github.com/Vencord/Installer/releases/download/"+vencordInstallerTag+"/VencordInstallerCli.exe", cli); err != nil {
 		return err
 	}
+	if err := checkSHA256(cli, vencordInstallerSHA256); err != nil {
+		os.Remove(cli)
+		return fmt.Errorf("Vencord Installer: %w", err)
+	}
+	s.line("Vencord Installer: checksum OK")
 	try := func(args ...string) error {
 		cmd := exec.Command(cli, args...)
 		cmd.Dir = vdir

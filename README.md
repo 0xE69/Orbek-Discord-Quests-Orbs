@@ -1,3 +1,11 @@
+> **Hardened fork** of [Yasaiek/Orbek-Discord-Quests-Orbs](https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs). Changes are listed under 0.4.38 in the [changelog](CHANGELOG.md): updates only from this fork's releases, no usage statistics, checked downloads during setup, and a hardened release build with signed attestations.
+>
+> Download: [Orbek.exe from this fork's latest release](https://github.com/0xE69/Orbek-Discord-Quests-Orbs/releases/latest/download/Orbek.exe). Check it before running: `gh attestation verify Orbek.exe -R 0xE69/Orbek-Discord-Quests-Orbs`
+>
+> Review the original author's changes before merging them here: once a new version reaches `main`, it is built, released and auto-installed.
+>
+> The links below still point to the original project.
+
 <p align="center"><img src="docs/img/icon.png" width="104" alt=""></p>
 <h1 align="center">Orbek – Discord Quests &amp; Orbs</h1>
 <p align="center">Orbek shows all Discord quests – for Orbs, Discord cosmetics and in-game rewards – sorted the way you want, with progress you can watch live. It installs everything it needs in Discord with one click.</p>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.38 (plugin 0.4.11) – hardened fork
+- Updates come only from this fork's releases (0xE69/Orbek-Discord-Quests-Orbs), not from the original author's account.
+- No usage statistics are sent at all.
+- Setup checks what it downloads before running it: Node.js against the release's official SHASUMS256.txt, and the Vencord installer is pinned to v1.5.2 and its SHA-256.
+- Setup builds Vencord even when its folder has no .git (the zip download) or git isn't installed (VENCORD_HASH / VENCORD_REMOTE).
+- The Support banner shows text buttons, so Settings loads nothing from the donation sites' servers.
+- Release build: actions pinned to commit SHAs, Go's checksum database on, go.mod/go.sum read-only, golang.org/x/sys from the official module proxy, and a signed build-provenance attestation for every published file.
+
 ## 0.4.37 (plugin 0.4.11)
 - The coffee in the Support banner is animated: the saucer appears, the cup lands on it, coffee is poured in, the crema swirls and steam rises, with a few sparkles and a heart. It plays when the banner comes into view and again on hover; Settings → Performance → "Coffee animation" turns it off (the coffee then just stands there). The same coffee is on the website.
 
